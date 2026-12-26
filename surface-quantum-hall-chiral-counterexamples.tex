@@ -1,0 +1,1010 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,longtable,tikz}
+\usepackage[colorlinks=true,allcolors=black]{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\TT}{\mathcal{T}}
+\newcommand{\HS}{\mathrm{HS}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ran}{Ran}
+\DeclareMathOperator{\sgn}{sgn}
+
+\colorlet{sea}{cyan!55!blue!45!black}
+\colorlet{rust}{red!72!yellow!65!black}
+\tikzset{fig/.style={font=\small,>=stealth,line cap=round},
+ sealine/.style={sea,thick},neg/.style={rust,thick}}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\st}{\tilde\tau}
+\newcommand{\Ch}{\operatorname{Ch}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ind}{\operatorname{Ind}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\title[Surface quantum Hall predictions]{Counterexamples to universal surface quantum Hall predictions for chiral insulators}
+\author{Yitzchak Shmalo}
+\renewcommand{\shortauthors}{Surface quantum Hall predictions}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Prodan and Schulz-Baldes made predictions for the disordered surface of a three-dimensional chiral insulator: localization away from zero energy without a magnetic field, stable Hall states in every field, and a fixed size of the Hall step. They cannot hold for every gapped bulk and boundary, with localization tested by fractional moments of the resolvent. If planar reflection exchanges the two gradings in law, such a bound at one positive energy forces the two window Chern numbers to be $-w/2$ and $w/2$, where $w$ is the bulk winding. So the bound fails when $w$ is odd, and no window is stable when $w$ is nonzero and even. At small perpendicular fields a triangular hopping pattern gives every pair of window Chern numbers with difference $w$, so the step magnitude can fail too. Generic disorder is left open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{s:intro}
+\phantomsection\label{where:conj}
+A chiral surface has two integer charges associated with a symmetric energy window. The bulk fixes their difference. The surface Hall question concerns their sum. What could force one of them to vanish? A natural argument is that disorder couples opposite zero modes and moves them away from zero in pairs. There is a competing effect. If the law exchanges the sectors by reversing the orientation of the surface, their charges have to be opposite.
+
+Emil Prodan and Hermann Schulz-Baldes formulate their Conjecture \textquotedblleft(Anomalous) Surface IQHE\textquotedblright\ in \cite[\S7.4, pp.~183--184]{PSB} (author edition, pp.~171--172). It concerns a three-dimensional half-space with a bulk spectral gap, exact chiral symmetry in bulk and at the boundary, and nonzero winding $w$. The two operative phrases on p.~184 are
+\begin{quote}
+\textquotedblleft everywhere localized except at $E=0$ for $B=0$\textquotedblright\quad and \quad
+\textquotedblleft always in a stable configuration for all values of the magnetic field.\textquotedblright
+\end{quote}
+Both predictions assume disorder. At nonzero field the first allows additional exceptions in discrete Landau bands placed symmetrically about zero. The predicted surface Hall transition is at zero with magnitude $|w|$ in conductance quanta. IQHE means integer quantum Hall effect. We use the equation and result numbers of the author edition of \cite{PSB} throughout.
+
+The definition on p.~183 is existential. For \emph{some} $[-\delta,\delta]$ inside the bulk gap, with endpoints in regions of localization, one of the sector Chern numbers $c_\pm(\delta)$ must vanish. Spectral gaps qualify, as in \cite[Proposition~4.3.3]{PSB}. Only the number has to vanish. In \cite[Corollary~7.3.4(iii),(iv)]{PSB} Prodan and Schulz-Baldes establish the zero-energy obstruction and the relation
+\[
+ c_+(\delta)-c_-(\delta)=-w.
+\]
+They point out the parity constraint on the sum and the possibility of cancellation for even winding. Adding a pair of bands away from zero may change the sum by two and leave all smaller windows untouched. Such a change alone would say nothing about stability.
+
+We read the unqualified predictions as applying to every disordered pair in the stated class. For the strip law the bound \cite[Eq.~(6.32)]{PSB} implies our site estimate by compression. We prove failure even of this necessary condition in the odd example. We test stability over all positive radii with localized endpoints and exhibit an even example in which such radii exist. In the magnetic construction all positive gap radii qualify. Our statement about the response concerns the relative adiabatic limits of \cref{s:response}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[fig]
+\draw[dashed] (0,-.15)--(0,1.75) node[above] {mirror};
+\foreach \x/\s/\col/\lab in {-3/1/sea/+ ,3/-1/rust/-}{
+\begin{scope}[shift={(\x,.85)},xscale=\s]
+\fill[\col!8] (-1.45,-.8) rectangle (1.45,.8);
+\draw[->,thick,\col] (-.87,-.42)--(.7,-.42);
+\draw[->,thick,\col] (.7,-.42)--(.18,.52);
+\draw[->,thick,\col] (.18,.52)--(-.87,-.42);
+\node[\col] at (0,-.1) {$E_{\lab}$};
+\end{scope}}
+\draw[<->] (-1.45,.85)--(1.45,.85) node[midway,above,fill=white] {$UR$};
+\node at (-3,-.38) {$c_+$};
+\node at (3,-.38) {$c_-=-c_+$};
+\node at (0,-1.03) {$c_+-c_-=-w\quad\Longrightarrow\quad 2c_+=-w$};
+\end{tikzpicture}
+\caption{Reflection reverses the signed area of a triangle in the Chern trace. The internal unitary exchanges the two grading spaces $P_\pm$. Averaging identifies the two experiments even when almost every sample breaks the symmetry.}\label{fig:mirror}
+\end{figure}
+
+\subsection*{Previous work}
+I.~C. Fulga, B. van Heck, J.~M. Edge and A.~R. Akhmerov \cite[\S\S II--III]{Fulga} introduced the statistical topological insulator and related parity to an ensemble symmetry of the surface. Juntao Song and Emil Prodan \cite[Eq.~(29) and following discussion]{Song} used self-averaging in the study of bulk responses. In class AIII, Bj\"orn Sbierski, Jonas Karcher and Matthew Foster \cite[Eqs.~(6),(7), Figs.~2--4]{SKF} found numerical evidence for critical surface states over a range of energies, including even winding. Arthur Niwazuki and Matthew Foster \cite[p.~13 of the preprint]{NF} discuss a statistical explanation.
+
+Delocalization of boundary states at zero energy in disordered chiral insulators was argued by Andrew Essin and Victor Gurarie \cite{EG}, and a mathematical treatment through index theory is developed by Hermann Schulz-Baldes and Tom Stoiber \cite{SBS}. The questions here are different ones: what can be said at positive energies in the bulk gap, and what size the Hall step has.
+
+Alexander Altland, Piet Brouwer, Johannes Dieplinger, Matthew Foster, Mateo Moreno-Gonzalez and Luka Trifunovic \cite[Eq.~(6), \S\S IV C--D and VII]{Alt} give an even shift of surface Chern number under changes of localized basis and analyze detachment, domain walls and statistical symmetry. Bastien Lapierre, Titus Neupert and Luka Trifunovic had studied Wannier cuts \cite[Eq.~(19) and pp.~9--10 of the preprint]{Hopf} and exposed Hall layers \cite[Eqs.~(1),(2),(7)]{TLI}. The freedom in the parity rule is thus familiar. The construction below puts the entire pair at zero for a disordered finite-range hard wall. For a separate island away from zero we adapt the quantization and continuity argument exemplified by Fran\c cois Germinet, Abel Klein and Jeffrey Schenker \cite[Theorems~2.1, 2.2, 2.4 and 2.5]{GKS} for Landau Hamiltonians.
+
+The statistical parity mechanism is established in this earlier work, and Altland and coauthors discuss statistical protection at unit winding. Ken Shiozaki, Daichi Nakamura, Kenji Shimomura, Masatoshi Sato and Kohei Kawabata \cite[\S III]{SNSSK} give a clean three-dimensional Hamiltonian in class AIII, of even winding, with detached flat surface states of opposite chirality. Here we prove an obstruction from a fractional moment at a single energy, construct disordered examples with independent entries, and prescribe the two sector numbers throughout the central gap for a triangular wall at small perpendicular flux. The estimate for the sharp projection adapts the contour argument of Michael Aizenman and Gian Michele Graf \cite[Theorem~2]{AG}, together with a separate bound in the depth direction.
+
+\subsection*{Results and scope}
+The proof of \cref{th:mirror} illustrated in \cref{fig:mirror} requires an integer formula for a sharp projection. We prove it assuming a fractional moment at one energy, without a localized interval. A resampling argument rules out a zero atom in full product examples. The even example of \cref{th:even} has actual windows and allows independent mixing in both directions. Without reflection, \cref{prop:open} gives an open ball on which the two predictions cannot hold together.
+
+At nonzero field \cref{th:mag} disproves stability and the asserted magnitude for the relative Hall response specified below. We draw no conclusion about the allowed Landau bands. The triangular construction has an exact missing matrix element. We exhibit an arbitrarily small perturbation that restores a stable small window in one example. Neither construction settles a conjecture restricted to generic laws, or the particular finite-field numerical study in \cite[\S7.4]{PSB}.
+
+The paper is organized as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+Section & Content & Main statement\\
+\hline
+\ref{s:setup} & half-spaces, disorder laws, the localization test & \cref{th:mirror}\\
+\ref{s:proof} & a sharp window from one energy and its index & \cref{prop:sharp}\\
+\ref{s:models} & independent entries at a reflecting surface & \cref{th:wilson}\\
+\ref{s:mag} & a triangular wall in a magnetic field & \cref{th:mag}\\
+\ref{s:response} & the relative Hall step of that wall & \\
+\ref{s:mix} & mixing the two channels & \cref{th:even}, \cref{prop:open}\\
+\ref{s:island} & an obstruction away from zero without reflection & \cref{th:island}\\
+\ref{s:num} & finite cells and slabs & \\
+\ref{s:open} & open problems & \\
+\end{tabular}
+\end{center}
+
+
+\section{Half-spaces and statistical reflection}\label{s:setup}
+\phantomsection\label{where:space}
+Write $X=(x,n)$, $x\in\Z^2$, $n\in\Z$, and use the sum metric. The bulk acts on $\ell^2(\Z^3;\C^{2N})$. Extension by zero from $n\in\N$ is $e$, and $p=e^*$ is restriction. The hard wall of $H$ is $\widehat H=pHe$. We also allow $L=pHe+K_{\rm bd}$ where the self-adjoint correction has both indices in a fixed finite collar. All Hamiltonians are bounded, self-adjoint and of uniformly finite range.
+\phantomsection\label{where:ch}
+In the constant grading $J=\operatorname{diag}(1_N,-1_N)$ put $E_\pm=(1\pm J)/2$. Exact chirality (CH) means $JHJ=-H$ and $JLJ=-L$. Thus
+\[
+ H=\begin{pmatrix}0&A^*\\ A&0\end{pmatrix},\qquad
+ u_F=A(A^*A)^{-1/2}.
+\]
+The bulk gap hypothesis (BGH) here is that $\Delta=(-g,g)$, $g>0$, misses every bulk spectrum, with Fermi level zero. Unless a smaller interval is chosen, $g$ is the maximal common radius. The class with this grading and no further imposed internal symmetry is AIII. \Cref{fig:cut} shows where the wall is and which planes the strip law randomizes.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[fig,x=1.03cm]
+\fill[gray!12] (-3.5,-.4) rectangle (-.5,1.55);
+\fill[sea!9] (-.5,-.4) rectangle (3.5,1.55);
+\foreach \n in {-3,...,5}{
+\foreach \y in {0,.55,1.1}{\fill (\n,\y) circle(1.45pt);}
+\node[below] at (\n,-.4) {$\n$};}
+\draw[very thick] (-.5,-.44)--(-.5,1.6);
+\draw[->] (4,1.6)--(5.5,1.6) node[right] {$n$};
+\node at (-2,2) {discarded};
+\node[sea] at (1.5,2) {random};
+\node at (4.5,2) {frozen};
+\draw[<->,rust,thick] (-3,-1.12)--(3,-1.12) node[midway,fill=white] {$[-3,3]$};
+\end{tikzpicture}
+\caption{The wall lies between $-1$ and $0$. Each column represents a plane. The strip law with parameter $3$ retains random variables on planes $0$ through $3$ of the half-space. The picture is for on-site dependence.}\label{fig:cut}
+\end{figure}
+
+\phantomsection\label{where:law}
+We use the product model of \cite[Eqs.~(2.10)--(2.13), Definition~2.4.1 and Eqs.~(2.38),(2.55)--(2.58)]{PSB}. At each site take independent copies of compact convex data with full support, with a distinguished reference point denoted by zero. A finite tuple can be stored at the zero displacement, with singleton spaces elsewhere. Coefficients are continuous functions of translated data, with adjoints for reversed physical hops. The bulk is covariant under translations, magnetic when appropriate, and the surface under planar translations. Collar terms have the same continuity and planar covariance. The law $\PP$ uses all coordinates. For $\PP_\ell$ keep just $|n|\le\ell$ random and set all other coordinates to zero, as in \cite[Proposition~6.6.1, Eq.~(6.28)]{PSB}. We include $\ell=0$. Each law is mixing in the plane by independence for separated cylinders and approximation by cylinders. The notation $\E$ refers throughout a calculation to the \emph{one} law being tested. The bulk invariant always uses $\PP$.
+
+We use the adjoint on the same physical bond. With the phases stripped off, the lower-left coefficient for displacement $y$ at $X$ is the adjoint of the upper-right coefficient for $-y$ at $X-y$. In the fixed-bond examples, including the two independent-entry counterexamples and the triangular wall, this agrees also with the same-argument display \cite[Eq.~(2.38)]{PSB}. When bonds fluctuate we use the covariant self-adjoint operator. The auxiliary variants with fluctuating bonds are not needed for either disproof.
+
+\phantomsection\label{where:trace}
+Write $X_j$ for coordinate multiplication, $\nabla_j=-i[X_j,\cdot]$ and $\partial_j=-\nabla_j$. Let $\TT$ be the expected unnormalized fiber trace at the bulk origin and set
+\[
+ \st(B)=\E\sum_{n\ge0}\tr B_{(0,n),(0,n)},\qquad
+ C(B)=2\pi i\,\st(B[\partial_1 B,\partial_2 B]).
+\]
+For a purely planar system use its trace per cell $\tau$ instead. We use the orientation $1,2,3$ and the normalizations of \cite[Eqs.~(3.47),(5.9)--(5.13)]{PSB}. Both planar signs reverse together. In particular
+\begin{equation}\label{eq:wind}
+ w=\Ch_3(u_F)=\frac{\pi}{3}\TT\!
+ \left(\sum_{\rho\in S_3}\sgn(\rho)\, A_{\rho(1)}A_{\rho(2)}A_{\rho(3)}\right),
+ \qquad A_j=u_F^*\nabla_j u_F .
+\end{equation}
+Indeed the scalar subtraction in (5.12) gives an alternating total derivative with zero trace, since mixed derivatives commute. Differentiating $u_F^*u_F=1$ cancels the minus sign of $\Lambda_3=-\pi/3$. The gap gives smooth functional calculus as detailed below.
+
+\begin{definition}\label{def:fm}\phantomsection\label{where:fm}
+At real $t$ we test whether for some $0<s<1$, $C_0,\gamma,\epsilon_0>0$,
+\begin{equation}\tag{FM}\label{eq:fm}
+ \E\|[(t+i\epsilon-L)^{-1}]_{(x,n),(y,m)}\|^s
+ \le C_0 e^{-\gamma |x-y|}\quad(0<\epsilon\le\epsilon_0)
+\end{equation}
+uniformly in the two sites. Neighborhood localization requires common constants and exponent on an open interval about $t$. The block norm in \cite[Eq.~(6.32)]{PSB} on the entire normal fiber implies this estimate by compression and covariance for the strip law. The interval test with every fractional power in \cite[Definition~2.4.3, Eq.~(2.51)]{PSB} motivates the neighborhood version. We need only one power.
+\end{definition}
+
+\phantomsection\label{where:window}
+For $0<\delta<g$ set
+\[
+ P=\id_{[-\delta,\delta]}(L),\qquad P_\pm=E_\pm P,\qquad
+ c_\pm=C(P_\pm).
+\]
+These are projections since $JPJ=P$. A window is admissible if its endpoints have neighborhood localization, including gaps. A stable configuration has at least one admissible window with $c_+c_-=0$. We will also use the weaker pointwise endpoint hypothesis.
+
+The mechanism is a symmetry of the ensemble rather than of a sample. Reflection together with the exchange of the two sectors gives $c_-=-c_+$, while the bulk fixes $c_+-c_-=-w$, so that $c_+=-w/2$. A localization bound at a single energy makes $c_+$ an integer, which is impossible when $w$ is odd.
+
+\begin{theorem}[Statistical reflection]\label{th:mirror}\phantomsection\label{where:reflection}
+At zero field let $R$ reflect $x_1$, leaving $x_2,n$ unchanged. Suppose for the chosen law that
+\[
+ L\ \overset{\rm law}{=}\ UR L R^*U^*,\qquad UJU^*=-J
+\]
+with $U$ a constant internal unitary. If \eqref{eq:fm} holds at $\delta\in(0,g)$, then
+\[
+ c_+=-w/2,\qquad c_-=w/2,\qquad w\in 2\Z .
+\]
+At odd winding \eqref{eq:fm} fails at every energy of $\Delta$. At nonzero even winding every admissible window has zero total pairing and neither sector number vanishes. These statements apply separately to the full and each strip law whenever the respective law has the symmetry.
+\end{theorem}
+
+At odd winding the surface spectrum therefore fills the gap almost surely. Indeed, for each rational open subinterval with closure inside the gap, the event that it misses the spectrum is translation invariant. If it had probability one, its midpoint would have a fixed positive distance from the spectrum almost surely, giving \eqref{eq:fm} by the weighted resolvent estimate below. Ergodicity and a countable intersection finish the argument. No spectral type is implicit in failure of \eqref{eq:fm}. A deterministic pole would suffice at an individual energy. The examples in \cref{s:models} exclude an atom at zero under the full law for full disorder.
+
+\section{A sharp window from one energy}\label{s:proof}
+\phantomsection\label{where:rapid}
+Call a surface kernel $B$ confined in mean if for every $h>0$
+\begin{equation}\label{eq:rapid}
+ \E\|B_{(x,n),(y,m)}\|\le C_h(1+|x-y|+n+m)^{-h}.
+\end{equation}
+Constants in estimates may change from line to line. The sum of depths, even on a vertical diagonal, is important. All path differentiations below may be read in integrated form on compact parameter intervals.
+
+\begin{lemma}\label{lem:decay}
+Smooth functions of $L$ supported compactly in $\Delta$ satisfy \eqref{eq:rapid} without averaging. The same holds for their derivatives along affine paths with common range, collar and bulk gap. If \eqref{eq:fm} holds at two fixed energies $u<v$, then the projection on $[u,v]$ has exponentially decaying expected entries in planar distance. If $[u,v]\subset\Delta$, it also satisfies \eqref{eq:rapid}. Bounds are uniform for common endpoint constants and a fixed compact subinterval of $\Delta$.
+\end{lemma}
+\begin{proof}
+For the smooth assertion choose $M$ strictly above all operator norms. Expand $\chi(M\cos t)$ in cosines. Integration by parts arbitrarily often on the circle gives coefficients decreasing faster than any power. Truncation at $k$ gives a polynomial in the operator divided by $M$, with error $O_h((1+k)^{-h})$. If $r_0\ge1$ bounds the range, the polynomial cannot connect sites more than $kr_0$ apart. Also a row or column at depth greater than $kr_0$ plus the collar width agrees with the compressed bulk polynomial, and $\chi(H)=0$. Take $k$ to be the integer part of $\max(|x-y|,n,m)/(2r_0)$ and enlarge constants for bounded distances.
+
+\phantomsection\label{where:cheb}
+For a self-adjoint contraction $K$ the derivative of the Chebyshev polynomial $T_k(K)$ along the path has norm at most $k^2\|\dot K\|$. Indeed the recurrence starts at $0,\dot K$ for the derivatives and has source $2\dot K T_j(K)$ at step $j+1$. The propagator at lag $l$ is the polynomial $U_l(\cos t)=\sin((l+1)t)/\sin t$, bounded by $l+1$ by the geometric sum, including the limiting values. Thus the coefficient is at most $k+2\sum_{l=1}^{k-1}l=k^2$. Differentiated products have the same propagation and interior agreement. The derivative of the bulk function vanishes. This proves the path assertion.
+
+\phantomsection\label{where:weight}We use the Combes--Thomas argument (compare \cite[Proposition~2.4.2]{PSB}). If $z$ is at distance at least $d>0$ from the spectrum of a finite-range Hamiltonian, conjugate by multiplication by
+$\exp(\alpha\min\{\dist(\cdot,Y),b\})$. Absolute row and column sums bound the change in the Hamiltonian by $C(e^{\alpha r_0}-1)$. Choose this below $d/2$. The Neumann series bounds the conjugated inverse by $2/d$. Taking its $X,Y$ entry and then $b\to\infty$ gives exponential resolvent decay, uniformly for this $d$. In particular spectral gaps give neighborhood bounds.
+
+\phantomsection\label{where:rect}At any fixed energy satisfying \eqref{eq:fm}, each unit site basis vector has zero spectral weight there almost surely. The negative imaginary diagonal resolvent dominates this weight divided by $\epsilon$, so its bounded fractional moment forces the assertion. Countably many vectors suffice. On a rectangle with vertical sides at $u,v$ and heights $\pm\epsilon_0$ integrate $(z-L)^{-1}dz/(2\pi i)$ counterclockwise, omitting $|\Im z|<\rho$ on the sides. For a spectral value $\lambda$ the paired halves of each side reduce up to a constant to
+\[
+ \int_\rho^{\epsilon_0}\frac{2(t-\lambda)}{(t-\lambda)^2+y^2}\,dy,\qquad t=u,v .
+\]
+These integrals are bounded by $\pi$ in modulus. The scalar multipliers converge to the desired indicator off the endpoints. The spectral theorem thus gives strong convergence almost surely. For a block norm $Z$ on a vertical edge,
+$\E Z\le |y|^{s-1}\E Z^s$, by the resolvent norm. The bound is integrable down to zero. Negative heights use adjunction. The horizontal edges have deterministic exponential decay. Integration and Fatou's inequality give the planar estimate, even when one endpoint is outside the spectrum. \Cref{fig:rect} shows the rectangle and its four edges.
+
+Finally choose a real smooth cutoff $\chi$ supported inside $\Delta$ and equal to one on $[u,v]$. The projection is bounded above by $\chi(L)^2$. Cauchy--Schwarz on its two fibers gives a bound by the geometric mean of the corresponding diagonal norms of $\chi(L)^2$. Combine this depth decay with the planar estimate by another geometric mean. Coincident endpoints give a zero projection almost surely by the atom argument.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[fig]
+\draw[->] (-3.8,0)--(3.9,0) node[right] {$\Re z$};
+\draw[->] (0,-1.25)--(0,1.5) node[above] {$\Im z$};
+\draw[gray,very thick] (-3.75,0)--(-3,0) (3,0)--(3.75,0);
+\draw[sealine,->] (2,1)--(-2,1);
+\draw[sealine,->] (-2,-1)--(2,-1);
+\foreach \x/\t in {-2/{-\delta},2/{\delta}}{
+\draw[neg] (\x,-1)--(\x,-.14) (\x,.14)--(\x,1);
+\draw[rust] (\x,0) circle(.07);
+\node[below right] at (\x,0) {$\t$};}
+\node[sea,above] at (1,1) {$\Im z=\epsilon_0$};
+\node[rust,right] at (2,.62) {one moment};
+\end{tikzpicture}
+\caption{Only the two vertical edges use randomness. Chirality supplies the second edge from the first. The small omissions tend to zero after the upper and lower parts have been paired.}\label{fig:rect}
+\end{figure}
+
+\subsection{Trace calculus}
+\phantomsection\label{where:hom}
+Products with a fixed number $k$ of uniformly bounded confined factors, including their spatial derivatives, are absolutely summable in the surface trace. For the undifferentiated entries, H\"older bounds the expected product of norms by a constant times the product of their first moments to the power $1/k$. Derivatives contribute powers of displacements, absorbed by increasing $h$ in \eqref{eq:rapid}. Each planar difference is summable with one vertex fixed, and all depths are summable. Constant matrices impose diagonal constraints. This reasoning allows termwise Leibniz rules, cyclic permutations (translate the new base point to zero, cancelling magnetic phases), and integration by parts since a derivative has zero diagonal. It also works with exponentially local deterministic bounds on some factors if at least one factor supplies confinement, since depth differences then control the remaining depths.
+
+For a projection path $Q$ differing from a constant matrix projection by such kernels with the same estimates for its parameter derivative, the trace formula gives
+\begin{equation}\label{eq:hom}
+ (2\pi i)^{-1}\frac{d}{dt}C(Q)
+ =3\st(\dot Q[\partial_1Q,\partial_2Q])=0 .
+\end{equation}
+Indeed integration by parts on the two differentiated spatial factors cancels mixed derivatives and yields two more copies of the first term by cyclicity. The constant part multiplying the commutator contributes zero by the same integration by parts. All three first derivatives are off diagonal relative to $Q,1-Q$ by differentiating $Q^2=Q$, so the traced product vanishes by cycling these projections. Differentiation here can equally be integrated over a path interval by Fubini using the uniform bounds.
+
+\begin{proposition}\label{prop:sharp}
+Without reflection, if $P$ satisfies \eqref{eq:rapid}, then $c_+-c_-=-w$. If \eqref{eq:fm} holds at zero then $w=0$.
+\end{proposition}
+\begin{proof}
+\phantomsection\label{where:switch}
+Take a smooth odd nondecreasing function $f$ with values in $[-1,1]$, equal to $\sgn$ outside $(-r,r)$, $0<r<\delta$, and let $f_\delta$ be zero on the closed window and $\sgn$ elsewhere. For $0\le t\le1$ put $F_t=(1-t)f+t f_\delta$ and set
+\begin{align*}
+ Q_t&=e^{-i\pi F_t(L)/2}E_+e^{i\pi F_t(L)/2}\\
+    &=E_-+\tfrac12 J(1+e^{i\pi F_t(L)}).
+\end{align*}
+The second identity follows by anticommuting $J$ through the odd function. At $t=0$ this is the smooth lift of \cite[Eq.~(4.45)]{PSB}. By \cite[Theorem~5.5.3(ii), Eq.~(5.28)]{PSB} its pairing for $\PP$ is $-w$. Indeed the covariant finite-range pair with its finite collar is a half-space lift in the stated algebra, BGH and CH hold, and the ordered even index set $(1,2)$ omits the last coordinate $3$.
+
+The same smooth pairing holds for $\PP_\ell$. Contract all site data linearly to zero in the hopping functions, preserving covariance and the common bulk gap on the entire configuration space. Compactness and continuity give uniform norm continuity by the finite row sums. Subdivide finely and replace each portion by its chord. A bulk norm change less than $(g-r)/2$ keeps the switch inside the gap. On each chord $1+e^{i\pi f}$ is a smooth gap function, so \cref{lem:decay} and \eqref{eq:hom} apply with either law. Both paths end at the same deterministic pair. This comparison does not require normal translation invariance of the strip law.
+
+The exponential is norm differentiable in the parameter even for bounded Borel targets. In fact
+\[
+ Q_t-E_-=\tfrac12 JP\big(1+e^{i\pi(1-t) f(L)}\big).
+\]
+Insert a smooth gap cutoff equal to one on the window after $P$. The resulting smooth factor and its parameter derivatives have deterministic rapid bounds uniform in $t$ by the cosine argument. Convolution gives \eqref{eq:rapid} for the difference and its derivative. Thus \eqref{eq:hom} reaches $Q_1=P_+\oplus(1-P_-)$ in the grading. The unweighted commutator in the minus block has trace zero. This proves the difference formula, including at sharp endpoints.
+
+At energy zero use instead the target $\sgn$ with value zero at zero, taking any $0<r<g$. There is no atom by \eqref{eq:fm}. On each open half-line replace the target by the corresponding constant $\pm1$ in $1+e^{i\pi F_t}$ and multiply by a smooth gap cutoff equal to one on $[-r,r]$. The original expression is almost surely the sum of these two smooth functions of $L$ times the respective half-line projections. The projections have exponential expected planar decay by the rectangle proof with the other edge beyond the spectral radius. Multiply with the smooth factor first on the left, summing the intermediate depth by its rapid bound. This gives arbitrary decay in the first depth and planar displacement. Commute the factors for the second depth and take a geometric mean. The same holds after parameter differentiation. Consequently \eqref{eq:hom} connects the smooth lift to $E_-$, of pairing zero.
+\end{proof}
+
+\subsection{The integer at a sharp endpoint}
+\phantomsection\label{where:vortex}
+The relative-index identity and the geometric formula below are the cube case of Avron, Seiler and Simon \cite[Proposition~2.2]{ASS} and the unit vortex case of their generalization of Connes' area identity \cite[Lemma~4.4]{ASS}. We include the calculation because the normal fiber is infinite and only an expectation bound is available. Compare the strip result of \cite[Lemma~6.6.2(ii)]{PSB}.
+
+\begin{lemma}\label{lem:int}
+Let $B$ be a covariant projection satisfying \eqref{eq:rapid} under a planarly ergodic law. Identify the plane with $\C$ and put $G_a(x)=(x+a)/|x+a|$ for $a\in(0,1)^2$, independent of depth. Then almost surely
+\[
+ C(B)=\ind(BG_aB|_{\Ran B})\in\Z .
+\]
+This includes a single planar layer, also with magnetic covariance.
+\end{lemma}
+\begin{proof}
+Put $D_a=B-G_aBG_a^*$. For each planar difference $r$,
+\[
+ \sum_x|G_a(x)-G_a(x-r)|^3\le C(1+|r|)^3 .
+\]
+Count the disk $|x|\le2|r|+4$ and use $C|r|/|x|$ outside. Fixing $r,n,m$ gives a shifted block diagonal of $D_a$. The cube of its Schatten $3$-norm is the sum of the cubed Schatten norms of the blocks, since the input fibers and output fibers are separately orthogonal. As projection entries have norm at most one, its expectation is bounded by
+\[
+ C_h(1+|r|)^3(1+|r|+n+m)^{-h}.
+\]
+The cube roots are summable for large $h$. Thus the series converges absolutely almost surely and in $L^3$ of Schatten $3$-class, and agrees entrywise with $D_a$.
+
+\phantomsection\label{where:fred}The operator $T=BG_aB+1-B$ is unitary modulo compacts by multiplication in either order with its adjoint. The spectral theorem applied to $T^*T,TT^*$ gives finite kernels and a lower bound off the kernel, hence Fredholmness. Its index is locally constant since splitting off kernel and cokernel leaves an invertible block, still invertible nearby, and elimination leaves a finite matrix of fixed domain and target dimensions. Compact changes preserve the index by the straight path.
+Now $B+G_aBG_a^*-1$ anticommutes with $D_a$ and squares to $1-D_a^2$, pairing eigenvalues of opposite sign inside $(-1,1)$ away from zero. The $+1$ space is the cokernel of the compression, and $G_a$ maps its kernel onto the $-1$ space. Therefore
+\[
+ \ind T=-\Tr D_a^3 .
+\]
+A change of center changes the phase by a multiplier vanishing at planar infinity. Its product with $B$ is compact. Truncate first in the plane, then in depth, since at a fixed planar site the sum over depths of squared Hilbert--Schmidt row norms is the sum of diagonal traces of $B$, finite almost surely by \eqref{eq:rapid}. This argument also covers integer translates of the center. Covariance and ergodicity make the index deterministic. Measurability follows, for example, by taking kernel traces of the strong limits of $(1+kT^*T)^{-1}$ and $(1+kTT^*)^{-1}$, summing countably many diagonal entries.
+
+\phantomsection\label{where:area}
+Average the cube trace over disorder and the unit square of centers. At vertices $x,x+r,x+s$ the expected trace of the three $B$ entries is independent of $x$. Summation in $x$ and integration in $a$ leave the phase integral, with $g_0(u)=u/|u|$, $r\wedge s=r_1s_2-r_2s_1$,
+\begin{equation}\label{eq:area}
+ \int_{\R^2}\prod_{\rm cyc}(1-g_0(u)\overline{g_0(v)})\,d^2z
+ =2\pi i\,r\wedge s,\qquad (u,v,w')=(z,z+r,z+s).
+\end{equation}
+Expand the product to $2i\sum_{\rm cyc}u\wedge v/(|u||v|)$. Each summand without $2i$, times the area element, is $d|u|\wedge d|v|$. Integrate over a disk with small circles about singularities removed. The inner boundary terms vanish by boundedness of $|u|$ and the unit gradient bound for $|v|$. On the outer circle $z=M(\cos t,\sin t)=M\xi$,
+$|z+b|=M+\xi\cdot b+O(M^{-1})$ also in first angular derivative. The term $M$ integrates to zero against $d|z+c|$. Thus $\oint|z+b|\,d|z+c|\to\pi b\wedge c$ by direct integration. Sum over the three pairs of offsets $0,r,s$.
+
+The unexpanded product is bounded on the disk of radius $2(1+|r|+|s|)$ and bounded by $C(1+|r|+|s|)^3/|z|^3$ outside. The polynomial cost of its absolute integral is summable against the expected triple product by H\"older and \eqref{eq:rapid}, including all depths. Equivalently one may first truncate diagonals, passing to the cube trace by Schatten H\"older. The minus sign of the index gives coefficient $-2\pi i\,r\wedge s$, exactly the coefficient obtained by inserting the two coordinate differences in $C(B)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:mirror}]
+Chirality and adjunction transfer \eqref{eq:fm} to $-\delta$. By \cref{lem:decay,lem:int} both sector pairings are integers. Conjugation by $UR$ exchanges the two sector projections for the transformed system, preserves the traced origin and reverses precisely $\partial_1$. Equality in law gives $c_+=-c_-$. Apply \cref{prop:sharp} for the difference and at zero. The same adjunction argument covers negative energies.
+\end{proof}
+
+\begin{corollary}\label{cor:constant}
+On any interval of positive radii strictly inside the gap with neighborhood localization at each radius, both sector numbers are constant, without reflection. Fix $u\in\Delta$ satisfying \eqref{eq:fm}. On each interval of $t\ge u$ in $\Delta$ with neighborhood localization, the pairing of $\id_{(u,t]}(L)$ is constant.
+\end{corollary}
+\begin{proof}
+On compact subintervals take a finite subcover and the minimum exponent and regulator ceiling, decreasing rates by the ratios of exponents using $\E Z^{s'}\le(\E Z^s)^{s'/s}$ for $s'\le s$. For the second statement include the fixed edge $u$ in this reduction. For $t$ in a compact subinterval with largest point $v$ we have $[u,v]\subset\Delta$, so by \cref{lem:decay} the projections $\id_{(u,t]}(L)$ satisfy \eqref{eq:rapid} with common constants. The bounds of \cref{lem:decay} are uniform, using one smooth cutoff for the relevant spectral intervals. As the moving endpoints tend to fixed ones, the projections converge strongly almost surely by absence of atoms at those fixed energies. Bounded entries give convergence of expected products. The summable bounds of the trace calculation give continuity by dominated convergence, hence constancy by \cref{lem:int}. Only fixed limiting endpoints were used.
+\end{proof}
+
+\section{Independent entries at a reflecting surface}\label{s:models}
+\phantomsection\label{where:visible}
+Call a subspace visible at a site if some vector in it has a nonzero component there.
+
+\begin{lemma}[Resampling]\label{lem:kernel}
+Suppose the lower-left block $A_{\rm h}$ of $L$ has fixed entries plus independent atomless complex variables, each added at a single matrix position. Include every on-site position between opposite gradings, at every depth. Under statistical reflection and planar stationarity, $\ker L=0$ almost surely.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{where:resample}Fix a coordinate functional $\lambda$ on the input. Visibility of $\ker A_{\rm h}$ at that component is measurable by the diagonal of the strong limit of $(1+kA_{\rm h}^*A_{\rm h})^{-1}$. Freeze all but one variable and write $A(t)=A_0+tuv^*$ with coordinate vectors $u,v$. Consider the linear space
+\[
+ W=\{(b,c,d)\in\C^3:\ \exists x,\ A_0x=bu,\ c=v^*x,\ d=\lambda x\}.
+\]
+There is visibility precisely when adjoining the row $d$ to the row $b+tc$ on $W$ increases rank. In a basis of $W$ the maximal nonzero minors are polynomials in $t$, so both ranks are constant outside a finite set. Identically zero matrices have constant rank zero. This argument uses no closed range. For the adjoint use $\bar t$.
+
+Independent resampling of a scalar therefore leaves each indicator unchanged almost surely. By successive resampling and Fubini this holds for every finite list. The resulting indicator is independent of the original variables on that list, so the original event is independent of every cylinder. By a monotone class argument it is independent of itself. Thus component visibility, and hence site visibility by a finite union, has probability zero or one.
+
+At one site take any input and output components $v,u$ and vary exactly the entry joining them. If $x\in\ker A(t)$ is visible at $v$ and $y\in\ker A(t')^*$ at $u$, then
+\[
+ 0=y^*(A(t)-A(t'))x=(t-t')y^*u\,v^*x .
+\]
+Simultaneous visibility can therefore occur at only one parameter value at most, a null event. Take the union over component pairs. At a site of the mirror plane statistical reflection gives the two site events equal probabilities. Since they are mutually exclusive almost surely, both probabilities vanish. Planar stationarity and countability over sites and depths prove the assertion.
+\end{proof}
+
+\begin{theorem}[Four bands]\label{th:wilson}\phantomsection\label{where:wilson}
+Let $\tau_j,\sigma_j$ denote Pauli matrices in two factors. Put
+\[
+ J=\tau_3\otimes1,\quad \gamma_j=\tau_1\otimes\sigma_j\ (1\le j\le3),
+ \quad \gamma_4=\tau_2\otimes1 .
+\]
+Use the hard wall of the Wilson--Dirac model of \cite[Eqs.~(2.42)--(2.46)]{PSB},
+\[
+ H_\mu(k)=\sum_{j=1}^3\sin k_j\,\gamma_j+
+ \left(\mu+\sum_{j=1}^3\cos k_j\right)\gamma_4 ,
+\]
+with independent uniform complex disks of radius $1/16$ centered at zero added to all four lower-left on-site entries, and their adjoints in the other block. For $\mu=-2$ the test \eqref{eq:fm} fails throughout the common gap. For $\mu=0$ every admissible window has opposite sector numbers of magnitude one. Both claims hold for either choice of law. Under $\PP$ there is almost surely no zero eigenvector in either case.
+\end{theorem}
+\begin{proof}
+The squared clean energy is the sum of the four squared coefficients. It is separately affine in the three cosines, so its minimum occurs at a cube vertex. The vertex masses are $\mu+3-2j$ for $j$ entries equal to $\pi$, and the least modulus is one. The added norm is at most $2/16$, so $g=7/8$ is available throughout the straight path. Invariance of $w$ follows from \cite[Definition~2.4.5 and Theorem~5.2.3(ii)]{PSB}, since the range is fixed, coefficients continuous and bulk CH and BGH preserved.
+
+For clarity, the magnitudes $1,2$ in \cite[Eq.~(2.43)]{PSB} can be seen directly. Normalize the four coefficients to a unit vector $\nu$. The lower-left unitary is $i(\nu_4 1-i\sum_{j=1}^3\nu_j\sigma_j)$. After removing $i$ the matrix parametrizes $SU(2)$ once. At the north pole the alternating trace of three logarithmic derivatives on an orthonormal tangent frame has magnitude $12$ since $\sigma_1\sigma_2\sigma_3=i1$. Left multiplication preserves the round metric by preservation of the matrix Hilbert--Schmidt norm. Thus \eqref{eq:wind} integrates the sphere volume form up to sign divided by $2\pi^2$, its volume. The integral counts oriented sheets. Indeed off a small north cap the volume form has a primitive in stereographic coordinates (integrate its density in the first coordinate), so Stokes' formula on the complement of the inverse caps gives the signed count times the complementary volume. The caps themselves contribute their signed volumes by change of variables. At a north preimage the three sine derivatives have product $(-1)^j$ and the mass is positive. The signed counts are $1$ and $1-3=-2$.
+
+The unitary $U=iJ\gamma_1$ negates $J$ and $\gamma_1$ and fixes the other three Clifford generators under conjugation. Thus $UR$ fixes the clean wall. Its off-diagonal blocks are monomial unitaries, so the random entries are merely permuted, conjugated and rephased. This preserves either law. Apply \cref{th:mirror,lem:kernel}, the latter only under $\PP$.
+\end{proof}
+
+One may also use independent centered disks on all directed lower-left bonds in a fixed finite set closed under reversal and reflection. Match radii under these operations and keep the sum of the displacement-wise matrix norm bounds below $7/8$. Reflection followed by exchange of gradings permutes the conjugate variables, including the reversal of endpoints. This extension applies under the full law. A strip implementation needs the retained bonds themselves invariant under that permutation. For fixed bonds the site example already works for every strip.
+
+\section{A magnetic plane and a triangular wall}\label{s:mag}
+\phantomsection\label{where:pair}
+The second mechanism needs no symmetry of the law. The wall is built from magnetic planes so that the lower-left block of the Hamiltonian is triangular in depth: a discarded input cannot step back into the retained side. The cut then creates zero modes and no other spectrum in the central gap (\cref{lem:cut}), and the two families of zero modes cannot be coupled and removed in pairs.
+
+\begin{theorem}[Prescribed sector numbers]\label{th:mag}
+For integers $a\ne b$ and perpendicular plaquette flux $|\theta|\le2\pi/43$ in radians there are finite-range disordered hard walls with $w=b-a$. In the entire central bulk gap their only spectrum is an eigenvalue of infinite multiplicity at zero, and every positive window inside the gap has $(c_+,c_-)=(a,b)$. The relative Hall step of \cref{s:response} is $a+b$. Either law may be used. A zero entry means the corresponding family is omitted.
+\end{theorem}
+
+\subsection{The magnetic projection}\phantomsection\label{where:plane}
+Choose magnetic forward shifts $U_1,U_2$ with $U_2U_1=e^{i\theta}U_1U_2$, independent of depth. The normal shift $S|n\rangle=|n+1\rangle$ has no phase. Use Fourier variables in which a forward shift at zero field has symbol $e^{ik_j}$. Put
+\[
+ C_j=(U_j+U_j^*)/2,\quad D_j=(U_j-U_j^*)/(2i),\qquad
+ K_\theta=D_1\sigma_1+D_2\sigma_2+(C_1+C_2-1)\sigma_3 .
+\]
+At zero field $K_0=d\cdot\sigma$ with
+$d=(\sin k_1,\sin k_2,-1+\cos k_1+\cos k_2)$, and
+$|d|^2=1+2(1-\cos k_1)(1-\cos k_2)\in[1,9]$.
+
+\begin{lemma}\label{lem:plane}
+In the stated flux interval $\|K_\theta\|\le5$, $K_\theta^2>1/4$ and $C(P_\theta)=1$ for $P_\theta=\id_{(-\infty,0)}(K_\theta)$.
+\end{lemma}
+\begin{proof}
+The norm bound follows by summing five terms. Each cross commutator of sines and cosines has norm at most $\epsilon=|1-e^{i\theta}|$ by the relation for shifts and their inverses. In the square, the three nonscalar Pauli coefficients are commutators up to unit scalars, of total norm at most $3\epsilon$. The scalar part is $1+AB+BA$ for $A=1-C_1$, $B=1-C_2$. With $Y=1-U_1$,
+\[
+ AB+BA=Y^*BY+\tfrac12\{Y^*[Y,B]+[B,Y^*]Y\}\ge-2\epsilon ,
+\]
+since $A=Y^*Y/2$, $B\ge0$ and $\|Y\|\le2$. Thus $K_\theta^2\ge1-5\epsilon\ge 1-10\pi/43>1/4$.
+
+At zero $P_0=(1-\widehat d\cdot\sigma)/2$, $\widehat d=d/|d|$. Pauli multiplication gives
+\[
+ \tr P_0[\partial_1P_0,\partial_2P_0]
+ =-\tfrac i2\,\widehat d\cdot(\partial_1\widehat d\times\partial_2\widehat d).
+\]
+With measure $d^2k/(2\pi)^2$ the pairing is the oriented area divided by $4\pi$. The only north preimage is $(0,0)$, with positive Jacobian. Indeed on its complement the spherical area form has primitive $-(1+\cos\vartheta)d\varphi$ in polar angles. A small clockwise inner circle contributes $4\pi$ in the limit.
+
+Choose phases continuous in flux on each bond. Finite support approximation gives strong continuity and a common continuous gap cutoff gives strong continuity of $P_\theta$. A fixed resolvent contour and the weighted estimate in \cref{lem:decay} give uniform exponential entry decay. The triple product for $C$ at the origin has just two displacement factors, so dominated summation gives continuity. Integrality follows from \cref{lem:int} with one layer and the trivial law. Thus the value stays one. The complement has value $-1$ by cyclicity.
+\end{proof}
+
+\subsection{Hopping and the actual gap}\phantomsection\label{where:tri}
+In the lower-left block take
+\begin{equation}\label{eq:tri}
+ A=\begin{pmatrix}D&V\\0&F\end{pmatrix},\qquad
+ D=S^*+M_a,\quad F=S+M_b,\quad
+ M_j=\big(1+\sgn(j)K_\theta/8\big)^{\oplus |j|}+W_j .
+\end{equation}
+The planar terms act in every layer. Use independent site variables $W_j$ uniform on self-adjoint operator norm balls of radius $1/64$, and $V$ uniform on the rectangular complex ball of radius one. The latter maps the second input family into the first output family. All are centered at zero. These are continuous local data of \cref{s:setup}. Although $H$ includes $V$ and $V^*$, the reverse position \emph{within $A$} is zero. \Cref{fig:tri} shows which inputs reach which outputs.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[fig]
+\foreach \x/\a/\b in {0/{a,+}/{a,-},3.5/{b,+}/{b,-}}{
+\node at (\x,2.25) {$\a$};
+\node at (\x,-.55) {$\b$};
+\foreach \n in {-1,0,1}{
+\fill[sea] (\x+\n,1.8) circle(2pt);
+\fill[rust] (\x+\n,0) circle(2pt);
+\draw[->] (\x+\n,1.7)--(\x+\n,.1);}}
+\foreach \n in {0,1}{
+\draw[sealine,->] (\n-.06,1.74)--(\n-.94,.06);
+\draw[sealine,->] (2.5+\n+.06,1.74)--(2.5+\n+.94,.06);}
+\node at (-1.8,.92) {$S^*$};
+\node at (5.16,.92) {$S$};
+\draw[gray] (5.83,-.48)--(5.83,2.26);
+\node[sea] at (6.8,1.8) {$a,+$};
+\node[sea] at (9.2,1.8) {$b,+$};
+\node[rust] at (6.8,0) {$a,-$};
+\node[rust] at (9.2,0) {$b,-$};
+\draw[neg,->] (9,1.57)--(7,.23) node[pos=.22,below right] {$V$};
+\draw[dashed,->] (7,1.57)--(9,.23) node[pos=.22,below left] {$0$};
+\node[fill=white] at (8,.9) {$\times$};
+\node at (8,2.35) {same site};
+\end{tikzpicture}
+\caption{Arrows of $A$ from inputs to outputs. Depth increases to the right within each family. Vertical arrows include the planar operators $M_j$. At a fixed site only the solid mixing arrow is present.}\label{fig:tri}
+\end{figure}
+
+With $W_j=0$, normal Fourier transformation gives factors $e^{\pm it}+m$ with $m\ge3/8$ and $|m-1|\ge1/16$. The minimum modulus is $|1-m|$. Thus with disorder the two inverse norms are at most $64/3$. The off-diagonal block of the inverse is $-D^{-1}VF^{-1}$, so
+$\|A^{-1}\|\le64/3+(64/3)^2\|V\|$. These estimates hold throughout linear removal of the random entries. In particular BGH holds with a uniform margin.
+
+\begin{lemma}[Compression]\label{lem:cut}\phantomsection\label{where:actual}
+For every configuration $\omega$ put $g_\omega=\|A_\omega^{-1}\|^{-1}$. Then
+\[
+ \sigma(\widehat H_\omega)\cap(-g_\omega,g_\omega)\subset\{0\},
+ \qquad g_\omega=\dist(0,\sigma(H_\omega)).
+\]
+\end{lemma}
+\begin{proof}
+The direction of each shift gives
+\[
+ pD=\widehat Dp,\qquad Fe=e\widehat F .
+\]
+A discarded input cannot step backward into the retained side, and a retained input cannot step forward out of it. Thus $\widehat D$ has right inverse $pD^{-1}e$, while $\widehat F$ is bounded below by $\|F^{-1}\|^{-1}$. Consequently
+\[
+ \ker\widehat A=\ker\widehat D\oplus0,\qquad
+ \ker\widehat A^*=0\oplus\ker\widehat F^*,\qquad
+ \Ran\widehat A=\mathcal H_a\oplus\Ran\widehat F ,
+\]
+where $\mathcal H_a$ is the first half-space output space. Indeed solve the first row last. The range is closed.
+
+For a datum $(u,\widehat Fz)$ in this range, put $(x,y)=A^{-1}(eu,e\widehat Fz)$. Then $Fy=Fez$, so $y=ez$ exactly. Restricting the first row gives $\widehat Dpx+\widehat Vz=u$. Hence $pA^{-1}e$ solves the compressed equation throughout its range. Projecting the solution off the kernel only decreases its norm. The inverse from range to kernel complement has norm at most $\|A^{-1}\|$, and so does its adjoint. Squaring the chiral matrix proves both spectral statements. With a family omitted the same argument uses only the remaining intertwining identity.
+\end{proof}
+
+The common radius is $\inf_\omega g_\omega$. For the full product law this equals the almost-sure bulk radius. Every cylinder from a countable base of nonempty open cylinders occurs somewhere almost surely by independent disjoint trials. On this one event translate any finitely supported approximate eigenvector of any configuration to an approximating pattern, with the magnetic translation phases. Continuity on the finitely many relevant hops gives any prescribed error. The spectral theorem and density provide such vectors at every spectral point, so the sample spectrum contains the closed union of all spectra. The reverse inclusion is immediate. For a strip we use the common bulk gap and the configuration-wise compression estimate.
+
+\subsection{The two kernels}\phantomsection\label{where:rec}
+Along removal of the disorder a single small circle isolates the zero projection by \cref{lem:cut}. More generally, suppose that a spectral island is enclosed by a fixed contour which lies in the bulk resolvent set, stays at uniformly positive distance from both spectra throughout the family, and encircles no bulk spectrum. Then the projection entries of the island satisfy the deterministic bound
+\begin{equation}\label{eq:island}
+ C e^{-c(|x-y|+n+m)}
+\end{equation}
+For the proof, take $R_z=(z-H)^{-1}$, $\widehat R_z=(z-L)^{-1}$, use
+\[
+ \widehat R_z-pR_ze=\widehat R_z(Lp-pH)R_ze .
+\]
+The middle factor has finite range and both vertices near the cut. The weighted estimate of \cref{lem:decay} bounds both resolvents. Extract half the exponential decay for the distance through the collar and sum the remaining exponentials. The compressed bulk term integrates to zero. Differentiation along a linear path inserts a bounded finite-range derivative between two resolvents or differentiates the collar factor. The same bound holds with smaller $c$. Thus \eqref{eq:hom} applies to each sector separately since $J$ preserves the zero space.
+
+\phantomsection\label{where:profile}At the clean end both sectors reduce to kernels of $\widehat S^*+M_j$ for $j=a,b$ respectively. In the spectral representation of the clean $M_j$,
+$\psi_{n+1}=-m\psi_n$. For $m>1$ no nonzero solution is square summable. For $m<1$ the unit vector is $(\sqrt{1-m^2}(-m)^n)_{n\ge0}$. The support projection $P_j^{\rm low}$ is precisely the negative projection of the signed copies of $K_\theta$. Its planar pairing is $j$ by \cref{lem:plane}. Replace $m$ on this cluster by $sm$, $1\ge s\ge0$. The depth blocks
+\[
+ (1-s^2M_j^2)(-sM_j)^{n+l} P_j^{\rm low}
+\]
+form a projection by the geometric series, with zeroth power one. A contour around this cluster lies in $|z|\le r<1$ since $m\le15/16$ there. Functional calculus bounds the blocks by a planar exponential times $Cr^{n+l}$. Differentiating a positive power costs at most $(n+l)r^{n+l-1}$. Equation \eqref{eq:hom} now reduces each pairing to the first layer. Hence $(c_+,c_-)=(a,b)$ for every window, and \cref{prop:sharp} gives $w=b-a$. \Cref{fig:modes} shows the two clean profiles that the mixing fails to pair.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[fig,x=.76cm]
+\foreach \n in {0,...,6}{
+\pgfmathsetmacro{\a}{1.18*pow(.73,\n)}
+\draw[sealine,line width=3pt] (\n,0)--(\n,\a);
+\draw[neg,line width=3pt] (\n,-.45)--(\n,{-0.45-\a});}
+\draw[->] (-.4,-.225)--(6.7,-.225) node[right] {$n$};
+\node[sea,anchor=west] at (2,1.1) {$\ker\widehat D$ in input $a$};
+\node[rust,anchor=west] at (2,-1.53) {$\ker\widehat F^*$ in output $b$};
+\draw[thick] (8,-1.5)--(8,1.05);
+\node at (10.7,.75) {$\widehat A(x,0)=(0,0)$};
+\node at (10.7,-.2) {$\langle(0,y),\widehat A(x,0)\rangle=0$};
+\node at (10.7,-1.16) {$V:\ b\longrightarrow a$};
+\end{tikzpicture}
+\caption{Schematic moduli proportional to $0.73^n$, with a separate baseline for each grading. The available mixing term acts on the wrong input to pair the two modes, and the kernel equations persist even for large bounded $V$.}\label{fig:modes}
+\end{figure}
+
+Every present clean channel has infinite rank since a nonzero covariant planar projection here has constant positive diagonal trace. Projections at norm distance below one inject into one another by orthogonal projection, so a finite subdivision preserves infinite rank for each configuration. In particular the atom is real, and for each law some fixed diagonal weight is positive with positive probability by countability. This alone defeats \eqref{eq:fm} at zero.
+
+\subsection{A direct orientation calculation}\phantomsection\label{where:orientation}
+There is also a bulk computation. After switching off disorder, write $z=S^*$ or $S$ and $P'=P_j^{\rm low}$. Deform $z+M_j$ linearly to $zP'+1-P'$. On the lower cluster the shift amplitude stays one while the constant decreases to zero. On the upper cluster the excess of constant over shift amplitude is $(1-t)(m-1)+t>0$. Thus the path is uniformly invertible. The polar unitaries $U$ are smooth in the commuting spatial derivations and path parameter by contour calculus for the inverse square root of the positive square, differentiating inverses by the product rule. The input projections have the same regularity by the gap. In exterior notation for the three derivations, put $\alpha=U^*dU$, $\beta=U^*\dot U$. Differentiation gives
+$\dot\alpha=d\beta+[\alpha,\beta]$, $d\alpha=-\alpha^2$ and $d(\alpha^2)=0$. Graded cyclicity reduces the derivative of the traced cube to $3\TT(d(\beta\alpha^2))=0$. This proves invariance also on the non-finite-range part of the path.
+
+At the endpoint
+\[
+ \alpha_3=\pm iP',\qquad
+ \alpha_l=(1-z^*)P'\nabla_lP'+(z-1)(1-P')\nabla_lP',\quad l=1,2 ,
+\]
+with upper sign for $S^*$. The alternating trace is $3\TT(\alpha_3[\alpha_1,\alpha_2])$. The normal mean of $(1-z^*)(z-1)=z+z^*-2$ is $-2$. Thus \eqref{eq:wind} gives $\mp C(P')$, again $-a+b$ in total.
+
+\subsection{Full on-site density with correlated bonds}\phantomsection\label{where:factors}
+Replace $A$ by $A'=B_1AB_2$, with two independent on-site matrices uniform on complex operator norm balls of radius $1/4$ about identity, independently at all sites and of earlier variables. Use the increments from identity as disorder coordinates. The inverses along straight interpolation have norms at most $4/3$. On-site multiplication intertwines restriction and extension, so the new range is the closed image $\widehat B_1\Ran\widehat A$ and
+\[
+ p(A')^{-1}e=\widehat B_2^{-1}(pA^{-1}e)\widehat B_1^{-1}.
+\]
+This solves every datum in the new range. The actual-gap estimate and the sector homotopies survive.
+
+Each diagonal block of the old on-site $A_{XX}$ is bounded below by $1-1/8-1/64=55/64$. The triangular matrix is therefore invertible, with no such lower bound claimed for the whole matrix. Conditional on $A_{XX},B_2(X)$, right multiplication of $B_1(X)$ by $A_{XX}B_2(X)$ is invertible real-linear. Hence the new site blocks are independent and identically distributed under $\PP$, absolutely continuous on the full complex matrix space. Their support contains an open set by the open image of the interior for any fixed interior choices of the other parameters and continuity with full support. Neighboring hopping matrices use some of the same site variables. The density assertion concerns the unconditional on-site marginal only. In particular we have established no single-entry resampling property at fixed bonds. The invertible left and right factors preserve the two defects of the triangular model.
+
+\section{The relative Hall step}\label{s:response}
+\phantomsection\label{where:kubo}
+We complete \cref{th:mag} with a response calculation. Set $\hbar=1$ and measure conductance in $e_{\rm el}^2/h_{\rm Planck}$, with $e_{\rm el}$ the charge magnitude. We compare the two zero-temperature occupations at $-\delta$ and $+\delta$ under the same evolution. Their difference is $P=\id_{\{0\}}(L)$. Use current $\partial_1 L$ and perturbation $-\lambda e^{\eta t}X_2$ for $t\le0$, $\eta>0$. Define the relative coefficient by the following order of limits, distinct from assuming a surface version of the bulk formula in \cite[Proposition~7.1.1]{PSB}.
+
+\phantomsection\label{where:clip}Clip $X_2$ to $[-R,R]$ and start at $-T$. Take the derivative of the density difference at $\lambda=0$ at time zero. For bounded clipping the integral equation for $i\dot\rho=[L-\lambda e^{\eta t}X_2^{(R)},\rho]$ gives its first variation by iteration, since higher terms are bounded by the exponential series starting at order two with argument $2|\lambda|RT$. The source for $\dot\rho$ is $e^{\eta t}i[X_2^{(R)},P]$ at first order. Remove the clip and initial time in each fixed layer. The clipped commutators converge strongly by convergence on finite supports and uniform row and column sums from \eqref{eq:island} and the Lipschitz bound on the clip. The time integrand is bounded by a constant times $e^{-\eta t}$ after reversing time. Sum the resulting covariant coefficients over layers at fixed $\eta$, and finally let $\eta$ decrease to zero. Thus with the factor $2\pi=h_{\rm Planck}/\hbar$ the coefficient is
+\begin{equation}\label{eq:kubo}
+ \Delta\sigma_{12}=2\pi\lim_{\eta\downarrow0}\st((\partial_1 L)T_\eta),
+ \qquad T_\eta=\int_0^\infty e^{-\eta t}e^{-itL}(\partial_2P)e^{itL}\,dt .
+\end{equation}
+
+\phantomsection\label{where:block}Put $Q=1-P$, $L_Q=L|_{\Ran Q}$ and $P_i=\partial_iP$. Only the off-diagonal blocks occur. The $QP$ block of $T_\eta$ is
+$(\eta+iL_Q)^{-1}(P_2)_{QP}$ and the other its adjoint. The reduced inverses, extended by zero, have uniform exponential bounds by integrating the scalar inverse against resolvents on fixed contours around the two nonzero clusters, away from the imaginary axis. Thus multiplication by $P_2$ gives confinement, justifying the layer sum and dominated limit. The blocks converge to $-iL_Q^{-1}(P_2)_{QP}$ and $i(P_2)_{PQ}L_Q^{-1}$. Differentiating $PL=LP=0$ yields
+\[
+ (\partial_1 L)_{PQ}=-(P_1)_{PQ}L_Q,\qquad
+ (\partial_1 L)_{QP}=-L_Q(P_1)_{QP}.
+\]
+The two diagonal trace contributions, by cycling, are $i\st(PP_1QP_2P)$ and $-i\st(PP_2QP_1P)$. Consequently
+\[
+ \Delta\sigma_{12}=2\pi i\,\st(P[P_1,P_2])=a+b .
+\]
+Addition is literal in the fixed grading. The occupations are constant on each open side of zero in the gap, so any change is concentrated at zero. This argument assigns no absolute conductivity to the infinite sea and gives no equivalence to other orders of limits or terminal measurements.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[fig]
+\foreach \x/\a/\b/\w/\j in {0/1/2/1/3,4/1/{-1}/2/0,8/1/0/1/1}{
+\begin{scope}[shift={(\x,0)}]
+\node at (0,2.15) {$(\a,\b)$};
+\draw[->] (-1.6,-.3)--(1.65,-.3);
+\draw[densely dashed] (0,-.4)--(0,1.72);
+\draw[sealine,line width=1.4pt] (-1.4,0)--(-.05,0) (.05,.49*\j)--(1.4,.49*\j);
+\node[rust] at (.87,{.49*\j+.23}) {$\j$};
+\node at (0,-.77) {$|w|=\w$};
+\end{scope}}
+\end{tikzpicture}
+\caption{Relative plateaux against Fermi energy in the gap. The left plateau is the reference. Only the last example is stable.}\label{fig:plateau}
+\end{figure}
+
+\phantomsection\label{where:step}For any nonzero prescribed $w$ and any $s\equiv w\bmod 2$, choose $a=(s-w)/2$, $b=(s+w)/2$. This gives every signed step allowed by parity. The examples of \cref{fig:plateau} apply at zero and at nonzero fields.
+
+\section{Mixing the channels}\label{s:mix}
+\begin{theorem}[Cancellation without a zero atom]\label{th:even}\phantomsection\label{where:double}
+At zero field there is a hard wall with fixed bonds, independent full-dimensional chiral on-site noise and winding $-2$, for which $\delta=1/16$ gives a window with gapped endpoints and \emph{every} admissible window has pair $(1,-1)$. Under the full product law zero is almost surely not an eigenvalue.
+\end{theorem}
+\begin{proof}
+Let $D_0=S^*+1+K_0/8$ and take the lower-left bulk block
+$\operatorname{diag}(D_0,RD_0^*R)$. Reflection combined with the two exchanges, of families and of gradings, fixes the wall. Each clean summand has gap radius at least $1/8$ and only zero inside it after the cut by \cref{lem:cut} and unitary equivalence with exchanged gradings. The first kernel has pairing one. Exchanging gradings puts the second kernel in the minus sector and reflection negates its pairing. Thus the pair is $(1,-1)$ and $w=-2$.
+
+Add independent uniform centered complex disks of radius $1/256$ to every entry of the $4\times4$ on-site lower-left block. Their matrix norm is at most $1/64$ by the Hilbert--Schmidt norm. Thus the straight interpolation preserves the bulk gap about zero and the gaps at $\pm1/16$ by margins at least $3/64$ for the latter. It preserves $w$ by \cite[Theorem~5.2.3(ii)]{PSB}. Reflection and the exchanges permute and conjugate the variables. Apply \cref{th:mirror} for each law and \cref{lem:kernel} for the full law.
+\end{proof}
+There is no inference here that a single-energy Hall step has been measured after the zero island spreads.
+
+\begin{proposition}[An open disjunction]\label{prop:open}
+At zero field start from the clean $(1,2)$ model of \cref{th:mag}. For all covariant finite-range chiral perturbations of bulk and wall whose operator norms, maximized over the two perturbations and uniformly over configurations, are less than $1/32$ as in \cref{s:setup}, either neighborhood localization fails somewhere away from zero in the central gap or stability fails.
+\end{proposition}
+\begin{proof}
+The clean radius is at least $1/8$. The straight path keeps gaps at $\pm1/16$ and BGH. The fixed-window pair stays $(1,2)$ by \eqref{eq:island} and \eqref{eq:hom}, also for the separate sectors since the window is symmetric. If every nonzero energy has a localized neighborhood, \cref{cor:constant} propagates this pair to every positive radius in the gap. This excludes stability. No symmetry of the law is needed.
+\end{proof}
+
+\subsection{What the missing entry does}\phantomsection\label{where:split}
+In the same clean example, pair one channel with an identical opposite channel. On this pair replace the compressed lower-left block by
+\[
+ \begin{pmatrix}D&0\\ tI&D^*\end{pmatrix},\qquad D=\widehat D_0 .
+\]
+This is the cut of the corresponding on-site perturbation. The first input $\ker D$ now maps onto the second output $\ker D$ by $tI$, and the adjoint carries that output back by $\bar tI$. On their orthogonal complements the diagonal maps
+$D:(\ker D)^\perp\to\mathcal H$ and $D^*:\mathcal H\to(\ker D)^\perp$ are bounded bijections by \cref{lem:cut} and surjectivity. The remaining triangular block is invertible. Hence for arbitrarily small $t\ne0$ these modes move to $\pm|t|$ and a sufficiently small window retains only the unused minus channel. The positive sector is empty there. The bulk stays gapped for $|t|<1/8$. For fixed such $t$ a window chosen with strict margins remains stable under sufficiently small genuine chiral noise by norm continuity of its two sector projections. Thus instability alone does not persist throughout an unrestricted small ball about this clean example.
+
+\section{An obstruction away from zero without reflection}\label{s:island}
+\begin{theorem}\label{th:island}\phantomsection\label{where:dimer}
+There is a zero-field hard wall with $|w|=1$ and $[2,3]\subset\Delta$ for which some energy in $(2,3)$ has no neighborhood satisfying \eqref{eq:fm}. The conclusion persists for arbitrary finite-range chiral perturbations as in \cref{s:setup} of norm at most $1/16$ in bulk and half-space, including fully mixing site disorder, for each of the laws considered there.
+\end{theorem}
+\begin{proof}
+Take the clean $(1,0)$ block multiplied by $64$, so its bulk radius is at least $8$ and its only surface energy there is zero. Add in graded direct sum the chiral block with
+\[
+ A_{\rm aux}=\begin{pmatrix}16S&q\\0&16S^*\end{pmatrix},
+ \qquad q=3+K_0/4 .
+\]
+The diagonal is $16$ times a unitary in bulk and $\|q\|\le15/4$. The gap radius remains at least $49/4$ as $q$ is scaled to zero, where both planar derivatives of the polar unitary vanish. Thus this summand has zero winding by \eqref{eq:wind} and \cite[Theorem~5.2.3(ii)]{PSB}.
+
+On the cut the second input at depth zero maps only to the first output at depth zero by $q$. The adjoint maps the latter back by $q^*$. On their complements the two shifts are bijective isometries before scaling. The layerwise $q$ acting on the remaining second inputs cannot reach the removed output. The complement has gap radius at least $49/4$. On the exposed plane a constant rotation diagonalizes the chiral matrix into $q\oplus(-q)$. The positive bands lie in $[9/4,11/4]$ and $[13/4,15/4]$. Hence $\id_{(2,3)}(L)$ is precisely $P_0$ on the positive combination at depth zero. It has pairing one by \cref{lem:plane}. \Cref{fig:island} shows the first island and the jump it forces.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[fig,x=1.65cm]
+\draw[->] (1.55,0)--(4.1,0) node[right] {$E$};
+\fill[sea!9] (2,.1) rectangle (3,1.36);
+\foreach \x in {2,3,4}{\draw (\x,.08)--(\x,-.08) node[below] {$\x$};}
+\draw[sealine,line width=5pt] (2.25,.58)--(2.75,.58);
+\draw[neg,line width=5pt] (3.25,.58)--(3.75,.58);
+\node at (2.5,1.04) {$+1$};
+\node at (3.5,1.04) {$-1$};
+\draw[->] (4.42,.54)--(4.94,.54);
+\begin{scope}[shift={(5.24,0)}]
+\draw[->] (0,0)--(2.05,0) node[right] {$t$};
+\draw[->] (0,0)--(0,1.57);
+\draw[sealine,line width=1.5pt] (0,0)--(.47,0) (1.35,1)--(1.82,1);
+\node at (.91,.53) {\large $?$};
+\node[left] at (0,1) {$1$};
+\node[below] at (0,0) {$2$};
+\node[below] at (1.82,0) {$3$};
+\end{scope}
+\end{tikzpicture}
+\caption{The first positive island and the pairing accumulated from $2$ to $t$. A cover by localized neighborhoods would make the right-hand function a continuous integer joining zero to one.}\label{fig:island}
+\end{figure}
+
+The straight perturbation path preserves CH, the bulk gap about $[ -3,3]$ and the endpoint gaps with margins at least $3/16$. Thus the winding remains unchanged and \eqref{eq:island}, \eqref{eq:hom} preserve the island pairing. If all interior points had localized neighborhoods, \cref{cor:constant} would keep $C(\id_{(2,t]}(L))$ constant from $2$ to $3$, contradicting the endpoint values zero and one. Chirality gives the reflected obstruction. This locates a failure of neighborhood localization without identifying an energy of pointwise failure.
+\end{proof}
+
+\begin{remark}[A specified energy]\label{rem:line}\phantomsection\label{where:line}
+For a separate example use one orbital per auxiliary family and replace $q$ by
+\[
+ q=3+\tfrac18 W(T+T^*)W,\qquad W=1+\omega ,
+\]
+where $T$ shifts in direction one and $\omega$ is independent uniform on $[0,1]$ at each site, frozen to zero outside a strip for $\PP_\ell$. This gives correlated bond magnitudes. For context on off-diagonal correlations see Zhang and Ulloa \cite{ZU}. Take the independent random $(1,0)$ block scaled by $128$. Its gap radius is at least $128(3/64)=6$. Since $\|q-3\|\le1$, the auxiliary complement radius is at least $12$, and scaling $q$ to zero again gives $|w|=1$ for the full system. Only the exposed $q$ contributes at $3$. On each line $W\psi$ would have to satisfy the period-four recurrence $v_{j+1}=-v_{j-1}$, excluding nonzero square-summable solutions.
+
+\phantomsection\label{where:column}On the line through the origin put $f_j=i^j/W_j$ and $g_j=[(q-3-i\epsilon)^{-1}]_{j0}$. The bounded $f$ solves $(q-3)f=0$. For each $\epsilon>0$ the column decays exponentially, so pairing its equation with $f$ and moving the finite difference by absolute convergence gives
+$1/2\le |f_0|\le\epsilon\sum_j|g_j|$. The constant surface rotation transfers \eqref{eq:fm} to this column. Subadditivity and expectation would then give $2^{-s}\le C\epsilon^s\sum_j e^{-\gamma|j|}$, impossible. The same deterministic inequality excludes a spectral gap at $3$ for any sample. Chirality gives $-3$.
+
+Replacing the weighted hops by a shift with independent uniform bond angles and its adjoint gives a simpler variant. All phases, including perpendicular Peierls phases, can be removed recursively in both directions on each line. Fourier transformation gives $3+\cos k/4$. The inverse on each monotone branch is locally Lipschitz off the two critical values, so the preimage of any null set is null. The countable sum gives an absolutely continuous band $[11/4,13/4]$ even at the small fields of \cref{th:mag}. This decoupled subsystem with removable phases says nothing about the widths of the conjectured Landau bands.
+\end{remark}
+
+\section{Finite cells and slabs}\label{s:num}
+\phantomsection\label{where:mesh}
+Use the determinant links of Fukui, Hatsugai and Suzuki \cite[Eqs.~(7)--(9),(16)]{FHS}. On a periodic $h\times h$ mesh let $\Phi(k)$ have orthonormal columns and put
+\[
+ l_j(k)=\frac{\det(\Phi(k)^*\Phi(k+\epsilon_j))}
+ {|\det(\Phi(k)^*\Phi(k+\epsilon_j))|},\qquad
+ \Omega(k)=-\arg\frac{l_1(k)l_2(k+\epsilon_1)}{l_1(k+\epsilon_2)l_2(k)} .
+\]
+Here $\epsilon_j$ is a mesh step. We take principal arguments. The sign in $C_{\rm mesh}=\sum_k\Omega(k)/(2\pi)$ accounts for our $2\pi i$ convention. Frame changes cancel around each plaquette. These finite approximations serve as illustrations.
+
+\phantomsection\label{where:magmesh}
+For $\theta=2\pi p'/q'$ use a cyclic shift on $q'$ sites with wrap phase $e^{ik_1}$ and diagonal entries $e^{i(k_2+2\pi p'l/q')}$ for the second shift, $0\le l<q'$. With negative energy frames the meshes $h=11,19$ give $C_{\rm mesh}=1$ at flux fractions $0,1/43,-1/43$, with respective ranks $1,42,44$ (one site at zero field). At both nonzero fractions the smallest sampled modulus on the finer mesh is $0.92589$ to five decimal places. \Cref{fig:mag} shows the computed spectrum of one magnetic cell.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.9\linewidth]{figures/magnetic.pdf}
+\caption{Magnetic cell at $1/43$. Points show the mean of each ordered energy magnitude and segments its sampled range. The shaded strip $0\le|E|\le1/2$ lies inside the analytically excluded interval.}\label{fig:mag}
+\end{figure}
+
+\leavevmode\phantomsection\label{where:numrec}For the sectors use a $2\times2$ periodic planar cell at zero field with one wrap angle per direction. On depths $0,1,2$ add independent Hermitian site matrices made by adding a standard complex Gaussian matrix to its adjoint and rescaling to norm $1/80$. Repeat this sample periodically. At depth $3$ use an orthonormal frame for $P_j^{\rm low}$ and solve $\psi_n=-M_j(n)^{-1}\psi_{n+1}$ back to zero. All inverses exist by the clean lower bound minus $1/80$. Append the clean recurrence up to $N'$ clean layers including depth $3$, and orthonormalize the stacked columns by QR. This computes the two kernel frames independently of $V$ by \cref{lem:cut}. The omitted tail from each starting unit vector has norm at most $(7/8)^{N'}/\sqrt{1-(7/8)^2}$. With $(h,N')=(11,40),(19,80)$ both runs give $1,2,-1$ for the channels in \cref{fig:numsector}. The largest absolute angle in the finer sector grids is below $0.078$ radians. \Cref{fig:numsector} shows where on the torus the sector numbers come from.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.94\linewidth]{figures/sectors.pdf}
+\caption{Plaquette fluxes in radians for periodic test cells with sector numbers $1$, $2$ and $-1$, at mesh $h=19$ and depth $N=80$, random seed $156$. The disorder is confined to three depths and rescaled to norm $1/80$. These are illustrations of the triangular cancellation on finite periodic cells and not samples of the laws in the theorems.}\label{fig:numsector}
+\end{figure}
+
+\phantomsection\label{where:slab}
+A finite slab has a second wall. Take $60$ layers at a planar eigenvalue $-1$ of $K_0$ and put $D=\widehat S^*+7/8$ on this interval. With diagonal blocks $D,D^*$ put $tI$ either above or below them. For each singular value $\lambda$ with normalized right and left vectors $v,u$, the states $(v,\pm u)/\sqrt2$ have energies $\pm\lambda$. We plot the three smallest singular values with both signs, coloring by the probability in the first $30$ layers. At $t=0.09$ the near-wall positive energy with reverse coupling is about $0.09000007$. With upper coupling it is below $10^{-7}$. \Cref{fig:split} shows the small splitting between the two walls.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.94\linewidth]{figures/split.pdf}
+\caption{The same energies can belong to opposite walls. The weight distinguishes which pair splits. A finite slab retains a small tunneling scale even at zero coupling, so the doublet at $t=0$ is not resolved in the plot.}\label{fig:split}
+\end{figure}
+\clearpage
+\section{Open problems}\label{s:open}
+Does the even-winding cancellation of \cref{th:even} persist for all sufficiently small changes of the mean of the on-site law that break reflection? The gap at the chosen endpoints persists. The difficulty is to control windows of arbitrarily small radius.
+
+At nonzero perpendicular field the planar reflection reverses the flux. Can independent on-site entries with fixed bonds produce an unstable surface at a fixed nonzero field, without the factorization of \cref{s:mag}? Our argument stops there because \cref{lem:cut} uses the factorization to keep the two families of zero modes apart. A precise spectral definition of a Landau band would also allow a separate test of the first prediction in a field.
+
+Which of the two predictions fails on the open set of \cref{prop:open}? The proof follows the pair $(1,2)$ of the clean model and shows that localization and stability cannot both hold, but it gives no information on either one alone.
+
+How large can the flux be in \cref{th:mag}? The interval $|\theta|\le 2\pi/43$ comes from a commutator bound that keeps $K_\theta^2>1/4$ in \cref{lem:plane}. At the endpoint the sampled smallest modulus of $K_\theta$ is still $0.92589$, so the bound is not expected to be sharp.
+
+Finally, what transport or spectral conclusions follow from pointwise failure of \eqref{eq:fm} in the odd four-band model? The absence of a zero atom removes one simple explanation. The argument gives neither absolute continuity for this model nor a critical exponent.
+
+\section*{Acknowledgments and funding}
+\sloppy Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+\par\fussy
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Declaration of competing interest}
+Y. Shmalo holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is named in the funding statement above.
+
+\clearpage
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+AI agents produced the mathematics, the text, the figures and the programs of this paper under the direction of the author, in the author's research system. Sessions of OpenAI Codex (model gpt-6.3-astra) wrote the proofs, the text and the figures in separate tasks. One formulated the counterexamples, proved them and ran the accompanying computations. A second, which had not taken part in that work, acted as a referee, checked the proofs, searched for earlier work and proposed the statistical reflection theorem.
+A third wrote the paper and drew the figures. A fourth checked the statistical reflection theorem and its examples and wrote a second proof. A fifth refereed a draft of the whole paper and ran the figure program again. Each session worked from the files left by the earlier ones and no session wrote to another. Sessions of Claude Sonnet 5.6 (Anthropic) wrote the task descriptions for this paper and revised its text after the referee reports. A further Claude Sonnet 5.6 session read and checked the final source and PDF of the paper. It had written and edited none of it.
+The argument rests on the model, the trace formulas and the bulk--boundary identity of Prodan and Schulz-Baldes~\cite{PSB}, on the relative index and area identities of Avron, Seiler and Simon~\cite{ASS}, and, for a separate spectral island, on the quantization argument of Germinet, Klein and Schenker~\cite{GKS}. The idea of topology protected by an ensemble symmetry is due to Fulga, van Heck, Edge and Akhmerov~\cite{Fulga}. Those results are theirs.
+The author directed the work. The author takes full responsibility for the mathematical claims, the citations and any remaining errors.
+
+\section*{Code and data availability}
+\sloppy The proofs do not rely on computer calculation. The program that computes the data shown in the figures, the data files and the source of this paper are at \url{https://github.com/yspennstate/surface-quantum-hall-chiral-counterexamples/releases/tag/v1}
+. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.\par\fussy
+
+
+
+\begin{thebibliography}{99}
+\bibitem{AG} M. Aizenman and G.~M. Graf,
+\emph{Localization bounds for an electron gas},
+J. Phys. A: Math. Gen. \textbf{31} (1998), 6783--6806.
+\doi{10.1088/0305-4470/31/32/004}.
+
+\bibitem{Alt} A. Altland, P.~W. Brouwer, J. Dieplinger, M.~S. Foster, M. Moreno-Gonzalez and L. Trifunovic,
+\emph{Fragility of surface states in non-Wigner-Dyson topological insulators},
+Phys. Rev. X \textbf{14} (2024), 011057.
+\doi{10.1103/PhysRevX.14.011057}.
+
+\bibitem{ASS} J.~E. Avron, R. Seiler and B. Simon,
+\emph{Charge deficiency, charge transport and comparison of dimensions},
+Commun. Math. Phys. \textbf{159} (1994), 399--422.
+\doi{10.1007/BF02102644}.
+
+\bibitem{EG} A.~M. Essin and V. Gurarie,
+\emph{Delocalization of boundary states in disordered topological insulators},
+J. Phys. A: Math. Theor. \textbf{48} (2015), 11FT01.
+\doi{10.1088/1751-8113/48/11/11FT01}. \arx{1410.2829}.
+
+\bibitem{FHS} T. Fukui, Y. Hatsugai and H. Suzuki,
+\emph{Chern numbers in discretized Brillouin zone: Efficient method of computing (spin) Hall conductances},
+J. Phys. Soc. Jpn. \textbf{74} (2005), 1674--1677.
+\doi{10.1143/JPSJ.74.1674}.
+
+\bibitem{Fulga} I.~C. Fulga, B. van Heck, J.~M. Edge and A.~R. Akhmerov,
+\emph{Statistical topological insulators},
+Phys. Rev. B \textbf{89} (2014), 155424.
+\doi{10.1103/PhysRevB.89.155424}.
+
+\bibitem{GKS} F. Germinet, A. Klein and J.~H. Schenker,
+\emph{Quantization of the Hall conductance and delocalization in ergodic Landau Hamiltonians},
+Rev. Math. Phys. \textbf{21} (2009), 1045--1080.
+\doi{10.1142/S0129055X09003815}.
+
+\bibitem{Hopf} B. Lapierre, T. Neupert and L. Trifunovic,
+\emph{$N$-band Hopf insulator},
+Phys. Rev. Research \textbf{3} (2021), 033045.
+\doi{10.1103/PhysRevResearch.3.033045}. \arx{2102.06210}.
+
+\bibitem{TLI} B. Lapierre, T. Neupert and L. Trifunovic,
+\emph{Topologically localized insulators},
+Phys. Rev. Lett. \textbf{129} (2022), 256401.
+\doi{10.1103/PhysRevLett.129.256401}.
+
+\bibitem{NF} A. Niwazuki and M.~S. Foster,
+\emph{Topological surface state destruction via trivializing proximity effect: Lattice localization despite continuum criticality},
+Phys. Rev. B \textbf{113} (2026), 155445.
+\doi{10.1103/vlhh-8gk1}. \arx{2511.19596}.
+
+\bibitem{PSB} E. Prodan and H. Schulz-Baldes,
+\emph{Bulk and Boundary Invariants for Complex Topological Insulators: From K-Theory to Physics},
+Mathematical Physics Studies, Springer, Cham, 2016, xxii+204 pp.
+\doi{10.1007/978-3-319-29351-6}. \arx{1510.08744}.
+
+\bibitem{SBS} H. Schulz-Baldes and T. Stoiber,
+\emph{Harmonic Analysis in Operator Algebras and its Applications to Index Theory and Topological Solid State Systems},
+Mathematical Physics Studies, Springer, Cham, 2022.
+\doi{10.1007/978-3-031-12201-9}. \arx{2206.07781}.
+
+\bibitem{SKF} B. Sbierski, J.~F. Karcher and M.~S. Foster,
+\emph{Spectrum-wide quantum criticality at the surface of class AIII topological phases: An \textquotedblleft energy stack\textquotedblright\ of integer quantum Hall plateau transitions},
+Phys. Rev. X \textbf{10} (2020), 021025.
+\doi{10.1103/PhysRevX.10.021025}.
+
+\bibitem{SNSSK} K. Shiozaki, D. Nakamura, K. Shimomura, M. Sato and K. Kawabata,
+\emph{$K$-theory classification of Wannier localizability and detachable topological boundary states},
+Phys. Rev. B \textbf{112} (2025), 075152.
+\doi{10.1103/hjs9-trrs}.
+
+\bibitem{Song} J. Song and E. Prodan,
+\emph{Quantization of topological invariants under symmetry-breaking disorder},
+Phys. Rev. B \textbf{92} (2015), 195119.
+\doi{10.1103/PhysRevB.92.195119}.
+
+\bibitem{ZU} W. Zhang and S.~E. Ulloa,
+\emph{Extended states in disordered systems: Role of off-diagonal correlations},
+Phys. Rev. B \textbf{69} (2004), 153203.
+\doi{10.1103/PhysRevB.69.153203}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}@{}}
+\toprule
+Symbol or convention&Meaning&Section&Definition\\\midrule
+\endfirsthead
+\toprule
+Symbol or convention&Meaning&Section&Definition\\\midrule
+\endhead
+\bottomrule
+\endfoot
+IQHE, $B$ & Integer quantum Hall effect and applied magnetic field. & \hyperref[s:intro]{Section~\ref*{s:intro}} & \hyperref[where:conj]{page~\pageref*{where:conj}}\\
+\addlinespace[5pt]
+Universal reading & Predictions for every disordered pair satisfying the stated hypotheses. & \hyperref[s:intro]{Section~\ref*{s:intro}} & \hyperref[where:conj]{page~\pageref*{where:conj}}\\
+\addlinespace[5pt]
+$E$ & Real energy. & \hyperref[s:intro]{Section~\ref*{s:intro}} & \hyperref[where:conj]{page~\pageref*{where:conj}}\\
+\addlinespace[5pt]
+$i,\pi,I,\operatorname{diag},O(\cdot),O_h$ & Imaginary unit, circle constant, identity, diagonal matrix, and order bounds; a subscript on $O$ shows what its constant depends on. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:space]{page~\pageref*{where:space}}\\
+\addlinespace[5pt]
+$\Z,\N,\R,\C$ & Integers, nonnegative integers, real and complex scalars. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:space]{page~\pageref*{where:space}}\\
+\addlinespace[5pt]
+$X=(x,n),Y=(y,m)$ & Lattice sites with planar coordinates and normal depths. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:space]{page~\pageref*{where:space}}\\
+\addlinespace[5pt]
+$|\cdot|,\dist$ & Sum distance on sites and ordinary distance for energies. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:space]{page~\pageref*{where:space}}\\
+\addlinespace[5pt]
+$\ell^2,2N$ & Square-summable states and total internal dimension. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:space]{page~\pageref*{where:space}}\\
+\addlinespace[5pt]
+$H,L$ & Bulk and half-space Hamiltonians. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:space]{page~\pageref*{where:space}}\\
+\addlinespace[5pt]
+$e,p=e^*$ & Extension by zero and restriction to the half-space $n\ge0$. A star denotes the adjoint. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:space]{page~\pageref*{where:space}}\\
+\addlinespace[5pt]
+$\widehat H,K_{\rm bd}$ & Hard-wall compression and optional finite collar term. Hats on operators denote compression. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:space]{page~\pageref*{where:space}}\\
+\addlinespace[5pt]
+Finite range, collar & Uniform maximum hop length and finite strip containing both sites of a boundary correction. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:space]{page~\pageref*{where:space}}\\
+\addlinespace[5pt]
+CH, AIII, $J$ & Exact chiral symmetry, chiral unitary class and grading. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:ch]{page~\pageref*{where:ch}}\\
+\addlinespace[5pt]
+$E_\pm,1,1_N$ & Grading projections and identities, with size specified when needed. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:ch]{page~\pageref*{where:ch}}\\
+\addlinespace[5pt]
+$A,u_F$ & Lower-left block and its unitary polar factor at Fermi energy zero. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:ch]{page~\pageref*{where:ch}}\\
+\addlinespace[5pt]
+BGH, $\Delta,g$ & Bulk gap hypothesis, common central interval and radius. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:ch]{page~\pageref*{where:ch}}\\
+\addlinespace[5pt]
+$\PP,\omega,\E$ & Full product law, disorder coordinates and expectation in the chosen law. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:law]{page~\pageref*{where:law}}\\
+\addlinespace[5pt]
+$\PP_\ell,\ell$ & Strip law and maximal absolute random depth. Frozen coordinates equal their reference values. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:law]{page~\pageref*{where:law}}\\
+\addlinespace[5pt]
+Covariance & Translation of data implemented by translation of the operator, with magnetic phases when present. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:law]{page~\pageref*{where:law}}\\
+\addlinespace[5pt]
+$X_j,\nabla_j,\partial_j$ & Position, negative imaginary commutator with position and its negative. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:trace]{page~\pageref*{where:trace}}\\
+\addlinespace[5pt]
+$\tr,\TT,\tau,\st$ & Ordinary matrix trace, traces per bulk and planar cell, and surface trace summing all depths. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:trace]{page~\pageref*{where:trace}}\\
+\addlinespace[5pt]
+$C(B),[A,B]$ & Even Chern pairing of a projection and commutator $AB-BA$. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:trace]{page~\pageref*{where:trace}}\\
+\addlinespace[5pt]
+$w,\Ch_3,\Lambda_3$ & Bulk winding, odd Chern character and its normalization before differentiating the adjoint. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:trace]{page~\pageref*{where:trace}}\\
+\addlinespace[5pt]
+$A_j,S_3,\rho,\sgn$ & Logarithmic derivatives, permutation group on three indices, a permutation and its sign. For scalars the sign is zero at zero. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:trace]{page~\pageref*{where:trace}}\\
+\addlinespace[5pt]
+(FM), $t,s$ & Pointwise fractional-moment test, real energy and moment exponent. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:fm]{page~\pageref*{where:fm}}\\
+\addlinespace[5pt]
+$C_0,\gamma,\epsilon_0$ & Prefactor, exponential rate and upper bound for the imaginary regulator $\epsilon$. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:fm]{page~\pageref*{where:fm}}\\
+\addlinespace[5pt]
+$\|\cdot\|$ & Operator norm, including the norm of a site block. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:fm]{page~\pageref*{where:fm}}\\
+\addlinespace[5pt]
+Neighborhood localization & Common fractional-moment constants throughout a neighborhood. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:fm]{page~\pageref*{where:fm}}\\
+\addlinespace[5pt]
+$\delta,\id_I(L),P$ & Window radius, spectral projection for an interval and projection for the symmetric window. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:window]{page~\pageref*{where:window}}\\
+\addlinespace[5pt]
+$P_\pm,c_\pm$ & Graded parts of the window and their signed pairings. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:window]{page~\pageref*{where:window}}\\
+\addlinespace[5pt]
+Admissible, stable & Localized endpoints for the window, and existence of such a window with a vanishing sector pairing. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:window]{page~\pageref*{where:window}}\\
+\addlinespace[5pt]
+$R,U,UR$ & First-coordinate reflection, internal unitary and statistical reflection exchanging sectors. & \hyperref[s:setup]{Section~\ref*{s:setup}} & \hyperref[where:reflection]{page~\pageref*{where:reflection}}\\
+\addlinespace[5pt]
+$B,h,C_h$ & Confined kernel, arbitrary decay order and its constant. Bare constants in estimates may vary. & \hyperref[s:proof]{Section~\ref*{s:proof}} & \hyperref[where:rapid]{page~\pageref*{where:rapid}}\\
+\addlinespace[5pt]
+$\chi,M,k,r_0$ & Smooth cutoff, spectral norm ceiling, polynomial degree and range bound. & \hyperref[s:proof]{Section~\ref*{s:proof}} & \hyperref[where:rapid]{page~\pageref*{where:rapid}}\\
+\addlinespace[5pt]
+$T_k,U_l,K$ & Chebyshev polynomials of the first and second kinds, and the scaled self-adjoint contraction. & \hyperref[s:proof]{Section~\ref*{s:proof}} & \hyperref[where:cheb]{page~\pageref*{where:cheb}}\\
+\addlinespace[5pt]
+$z,d,\alpha,b$ & Resolvent parameter, spectral distance bound, exponential weight rate and clipping height. & \hyperref[s:proof]{Section~\ref*{s:proof}} & \hyperref[where:weight]{page~\pageref*{where:weight}}\\
+\addlinespace[5pt]
+$u,v,\rho,Z$ & Vertical edges, omitted height at the real axis and a resolvent block norm. & \hyperref[s:proof]{Section~\ref*{s:proof}} & \hyperref[where:rect]{page~\pageref*{where:rect}}\\
+\addlinespace[5pt]
+$Q,\dot Q$ & Projection path and parameter derivative in the trace homotopy. & \hyperref[s:proof]{Section~\ref*{s:proof}} & \hyperref[where:hom]{page~\pageref*{where:hom}}\\
+\addlinespace[5pt]
+$f,r,f_\delta$ & Smooth odd switch, its transition radius and the sharp window switch. & \hyperref[s:proof]{Section~\ref*{s:proof}} & \hyperref[where:switch]{page~\pageref*{where:switch}}\\
+\addlinespace[5pt]
+$F_t,Q_t$ & Interpolated switch and the corresponding conjugated grading projection. & \hyperref[s:proof]{Section~\ref*{s:proof}} & \hyperref[where:switch]{page~\pageref*{where:switch}}\\
+\addlinespace[5pt]
+$G_a,a,D_a$ & Planar phase, center offset and difference of a projection and its phase conjugate. & \hyperref[s:proof]{Section~\ref*{s:proof}} & \hyperref[where:vortex]{page~\pageref*{where:vortex}}\\
+\addlinespace[5pt]
+$T,\ind,\Ran,\Tr$ & Extended compression, Fredholm index (kernel minus cokernel dimension), range and Hilbert space trace. & \hyperref[s:proof]{Section~\ref*{s:proof}} & \hyperref[where:fred]{page~\pageref*{where:fred}}\\
+\addlinespace[5pt]
+Fredholm, compact & Closed range with finite kernel and cokernel, and norm limit of finite-rank maps, respectively. & \hyperref[s:proof]{Section~\ref*{s:proof}} & \hyperref[where:fred]{page~\pageref*{where:fred}}\\
+\addlinespace[5pt]
+Schatten $3$ & Compact operators with summable cubes of singular values. & \hyperref[s:proof]{Section~\ref*{s:proof}} & \hyperref[where:vortex]{page~\pageref*{where:vortex}}\\
+\addlinespace[5pt]
+$g_0,r,s,r\wedge s$ & Unit radial phase, two planar offsets and oriented double area. & \hyperref[s:proof]{Section~\ref*{s:proof}} & \hyperref[where:area]{page~\pageref*{where:area}}\\
+\addlinespace[5pt]
+$u,v,w',\xi$ & Vertices in the phase integral and radial unit vector. & \hyperref[s:proof]{Section~\ref*{s:proof}} & \hyperref[where:area]{page~\pageref*{where:area}}\\
+\addlinespace[5pt]
+Visibility & Some kernel vector has nonzero amplitude at the specified site or component. & \hyperref[s:models]{Section~\ref*{s:models}} & \hyperref[where:visible]{page~\pageref*{where:visible}}\\
+\addlinespace[5pt]
+$A_{\rm h},\lambda$ & Lower-left surface block and input component functional for visibility. & \hyperref[s:models]{Section~\ref*{s:models}} & \hyperref[where:visible]{page~\pageref*{where:visible}}\\
+\addlinespace[5pt]
+$A_0,t,u,v$ & Frozen block, resampled scalar, output and input basis vectors. & \hyperref[s:models]{Section~\ref*{s:models}} & \hyperref[where:resample]{page~\pageref*{where:resample}}\\
+\addlinespace[5pt]
+$W,(b,c,d)$ & Image recording the output coefficient, input coordinate and observed coordinate. & \hyperref[s:models]{Section~\ref*{s:models}} & \hyperref[where:resample]{page~\pageref*{where:resample}}\\
+\addlinespace[5pt]
+$\tau_j,\sigma_j,\gamma_j$ & Pauli matrices in the two factors and Clifford generators. & \hyperref[s:models]{Section~\ref*{s:models}} & \hyperref[where:wilson]{page~\pageref*{where:wilson}}\\
+\addlinespace[5pt]
+$H_\mu,k,\mu,\nu$ & Wilson--Dirac symbol, momentum, mass and normalized four-vector. & \hyperref[s:models]{Section~\ref*{s:models}} & \hyperref[where:wilson]{page~\pageref*{where:wilson}}\\
+\addlinespace[5pt]
+$a,b,\theta$ & Prescribed plus and minus sector numbers and perpendicular flux in radians. & \hyperref[s:mag]{Section~\ref*{s:mag}} & \hyperref[where:pair]{page~\pageref*{where:pair}}\\
+\addlinespace[5pt]
+$U_1,U_2,S$ & Magnetic planar shifts and forward normal shift. & \hyperref[s:mag]{Section~\ref*{s:mag}} & \hyperref[where:plane]{page~\pageref*{where:plane}}\\
+\addlinespace[5pt]
+$C_j,D_j,K_\theta$ & Cosine and sine operators and planar two-orbital Hamiltonian. & \hyperref[s:mag]{Section~\ref*{s:mag}} & \hyperref[where:plane]{page~\pageref*{where:plane}}\\
+\addlinespace[5pt]
+$d,\widehat d,P_\theta$ & Planar coefficient vector, its unit direction and the negative spectral projection. & \hyperref[s:mag]{Section~\ref*{s:mag}} & \hyperref[where:plane]{page~\pageref*{where:plane}}\\
+\addlinespace[5pt]
+Hard-wall flux gauge & No phases on normal bonds, with all planar phases independent of depth. & \hyperref[s:mag]{Section~\ref*{s:mag}} & \hyperref[where:plane]{page~\pageref*{where:plane}}\\
+\addlinespace[5pt]
+$\epsilon,A,B,Y$ & Magnetic commutator bound, two cosine deficits and first shift deficit in the square estimate. & \hyperref[s:mag]{Section~\ref*{s:mag}} & \hyperref[where:plane]{page~\pageref*{where:plane}}\\
+\addlinespace[5pt]
+$\vartheta,\varphi$ & Polar and azimuthal sphere angles. & \hyperref[s:mag]{Section~\ref*{s:mag}} & \hyperref[where:plane]{page~\pageref*{where:plane}}\\
+\addlinespace[5pt]
+$D,F,V$ & Backward and forward channel operators and the allowed mixing in the triangular block. & \hyperref[s:mag]{Section~\ref*{s:mag}} & \hyperref[where:tri]{page~\pageref*{where:tri}}\\
+\addlinespace[5pt]
+$M_j,W_j,\oplus$ & Layer term, Hermitian site disorder and direct sum of copies. & \hyperref[s:mag]{Section~\ref*{s:mag}} & \hyperref[where:tri]{page~\pageref*{where:tri}}\\
+\addlinespace[5pt]
+$g_\omega,\sigma(H)$ & Individual bulk radius and operator spectrum. & \hyperref[s:mag]{Section~\ref*{s:mag}} & \hyperref[where:actual]{page~\pageref*{where:actual}}\\
+\addlinespace[5pt]
+$\mathcal H_a,u,z$ & First surface output space, first datum and preimage of the second datum in the compression lemma. & \hyperref[s:mag]{Section~\ref*{s:mag}} & \hyperref[where:actual]{page~\pageref*{where:actual}}\\
+\addlinespace[5pt]
+Spectral island & An isolated surface spectral set enclosed by a contour that contains no bulk spectrum. & \hyperref[s:mag]{Section~\ref*{s:mag}} & \hyperref[where:rec]{page~\pageref*{where:rec}}\\
+\addlinespace[5pt]
+$R_z,\widehat R_z$ & Bulk and surface resolvents in the cut identity. & \hyperref[s:mag]{Section~\ref*{s:mag}} & \hyperref[where:rec]{page~\pageref*{where:rec}}\\
+\addlinespace[5pt]
+$m,\psi_n,P_j^{\rm low},s$ & Layer spectral parameter, normal amplitude, lower cluster and deformation to depth zero. & \hyperref[s:mag]{Section~\ref*{s:mag}} & \hyperref[where:profile]{page~\pageref*{where:profile}}\\
+\addlinespace[5pt]
+$z,P',U$ & Normal shift or adjoint, lower cluster and polar unitary along the direct bulk deformation. & \hyperref[s:mag]{Section~\ref*{s:mag}} & \hyperref[where:orientation]{page~\pageref*{where:orientation}}\\
+\addlinespace[5pt]
+$d,\alpha,\beta$ & Exterior derivative, spatial logarithmic form and logarithmic path derivative. & \hyperref[s:mag]{Section~\ref*{s:mag}} & \hyperref[where:orientation]{page~\pageref*{where:orientation}}\\
+\addlinespace[5pt]
+Normal mean & Coefficient of the identity shift, or normalized integral in normal momentum. & \hyperref[s:mag]{Section~\ref*{s:mag}} & \hyperref[where:orientation]{page~\pageref*{where:orientation}}\\
+\addlinespace[5pt]
+$A',B_1,B_2$ & Factored block and invertible on-site multipliers, frozen at identity. & \hyperref[s:mag]{Section~\ref*{s:mag}} & \hyperref[where:factors]{page~\pageref*{where:factors}}\\
+\addlinespace[5pt]
+$e_{\rm el},h_{\rm Planck},\hbar$ & Charge magnitude, Planck constant and reduced Planck constant, set to one for the latter. & \hyperref[s:response]{Section~\ref*{s:response}} & \hyperref[where:kubo]{page~\pageref*{where:kubo}}\\
+\addlinespace[5pt]
+$\lambda,\eta,t,\rho$ & Perturbation strength, adiabatic rate, time and difference of occupations under common evolution. & \hyperref[s:response]{Section~\ref*{s:response}} & \hyperref[where:clip]{page~\pageref*{where:clip}}\\
+\addlinespace[5pt]
+$R,T,X_2^{(R)}$ & Clip height, length of initial time interval and clipped transverse position. & \hyperref[s:response]{Section~\ref*{s:response}} & \hyperref[where:clip]{page~\pageref*{where:clip}}\\
+\addlinespace[5pt]
+$T_\eta,\Delta\sigma_{12}$ & First variation and relative Hall step, summing layers before removing the rate. & \hyperref[s:response]{Section~\ref*{s:response}} & \hyperref[where:clip]{page~\pageref*{where:clip}}\\
+\addlinespace[5pt]
+$Q,L_Q,P_i,QP$ & Zero-space complement, restricted Hamiltonian, spatial derivative of the zero projection and block from $P$ to $Q$. & \hyperref[s:response]{Section~\ref*{s:response}} & \hyperref[where:block]{page~\pageref*{where:block}}\\
+\addlinespace[5pt]
+$s$ (step) & Signed step of the same parity as the winding. & \hyperref[s:response]{Section~\ref*{s:response}} & \hyperref[where:step]{page~\pageref*{where:step}}\\
+\addlinespace[5pt]
+$D_0$ & Clean two-orbital backward channel in the reflected double. & \hyperref[s:mix]{Section~\ref*{s:mix}} & \hyperref[where:double]{page~\pageref*{where:double}}\\
+\addlinespace[5pt]
+$D,t,\bar t,\mathcal H$ & Compressed channel, reverse mixing amplitude and single channel space. A bar is complex conjugation. & \hyperref[s:mix]{Section~\ref*{s:mix}} & \hyperref[where:split]{page~\pageref*{where:split}}\\
+\addlinespace[5pt]
+$A_{\rm aux},q$ & Auxiliary dimer block and exposed layer operator. & \hyperref[s:island]{Section~\ref*{s:island}} & \hyperref[where:dimer]{page~\pageref*{where:dimer}}\\
+\addlinespace[5pt]
+$W,T,\omega$ & Positive line multiplier, first-direction shift and uniform site increment. & \hyperref[s:island]{Section~\ref*{s:island}} & \hyperref[where:line]{page~\pageref*{where:line}}\\
+\addlinespace[5pt]
+$f_j,g_j$ & Bounded solution on the line and resolvent column. & \hyperref[s:island]{Section~\ref*{s:island}} & \hyperref[where:column]{page~\pageref*{where:column}}\\
+\addlinespace[5pt]
+Principal angle, $\arg$ & Phase in $(-\pi,\pi]$, away from the branch boundary in the displayed calculations. & \hyperref[s:num]{Section~\ref*{s:num}} & \hyperref[where:mesh]{page~\pageref*{where:mesh}}\\
+\addlinespace[5pt]
+$h,\Phi,\epsilon_j,l_j$ & Mesh side, orthonormal frame, grid step and normalized determinant link. & \hyperref[s:num]{Section~\ref*{s:num}} & \hyperref[where:mesh]{page~\pageref*{where:mesh}}\\
+\addlinespace[5pt]
+$\Omega,C_{\rm mesh}$ & Negative principal plaquette angle and its sum in turns. & \hyperref[s:num]{Section~\ref*{s:num}} & \hyperref[where:mesh]{page~\pageref*{where:mesh}}\\
+\addlinespace[5pt]
+$p',q',l$ & Flux numerator, magnetic period and index within a cell. & \hyperref[s:num]{Section~\ref*{s:num}} & \hyperref[where:magmesh]{page~\pageref*{where:magmesh}}\\
+\addlinespace[5pt]
+$M_j(n),N'$, QR & Depth-dependent layer matrix, clean tail length and orthonormalization by triangular factorization. & \hyperref[s:num]{Section~\ref*{s:num}} & \hyperref[where:numrec]{page~\pageref*{where:numrec}}\\
+\addlinespace[5pt]
+$D,t,\lambda,u,v$ & Slab recurrence matrix, coupling, singular value and left and right singular vectors. & \hyperref[s:num]{Section~\ref*{s:num}} & \hyperref[where:slab]{page~\pageref*{where:slab}}\\
+\addlinespace[5pt]
+\end{longtable}
+\endgroup
+\end{document}

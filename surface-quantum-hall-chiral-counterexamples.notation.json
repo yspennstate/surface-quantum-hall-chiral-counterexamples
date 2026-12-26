@@ -1,0 +1,558 @@
+{
+  "labels": {
+    "s:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "s:island": [
+      "8",
+      "17",
+      "section.8"
+    ],
+    "s:mag": [
+      "5",
+      "11",
+      "section.5"
+    ],
+    "s:mix": [
+      "7",
+      "15",
+      "section.7"
+    ],
+    "s:models": [
+      "4",
+      "9",
+      "section.4"
+    ],
+    "s:num": [
+      "9",
+      "18",
+      "section.9"
+    ],
+    "s:proof": [
+      "3",
+      "5",
+      "section.3"
+    ],
+    "s:response": [
+      "6",
+      "15",
+      "section.6"
+    ],
+    "s:setup": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "where:actual": [
+      "5.3",
+      "12",
+      "section*.27"
+    ],
+    "where:area": [
+      "3.2",
+      "8",
+      "section*.20"
+    ],
+    "where:block": [
+      "6",
+      "15",
+      "section*.34"
+    ],
+    "where:ch": [
+      "2",
+      "3",
+      "section*.5"
+    ],
+    "where:cheb": [
+      "3",
+      "5",
+      "section*.13"
+    ],
+    "where:clip": [
+      "6",
+      "15",
+      "section*.33"
+    ],
+    "where:column": [
+      "8.2",
+      "18",
+      "section*.40"
+    ],
+    "where:conj": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "where:dimer": [
+      "8.1",
+      "17",
+      "section*.38"
+    ],
+    "where:double": [
+      "7.1",
+      "15",
+      "section*.36"
+    ],
+    "where:factors": [
+      "5.5",
+      "14",
+      "section*.31"
+    ],
+    "where:fm": [
+      "2.1",
+      "4",
+      "section*.8"
+    ],
+    "where:fred": [
+      "3.2",
+      "8",
+      "section*.19"
+    ],
+    "where:hom": [
+      "3.1",
+      "6",
+      "section*.16"
+    ],
+    "where:kubo": [
+      "6",
+      "15",
+      "section*.32"
+    ],
+    "where:law": [
+      "2",
+      "3",
+      "section*.6"
+    ],
+    "where:line": [
+      "8.2",
+      "17",
+      "section*.39"
+    ],
+    "where:magmesh": [
+      "9",
+      "18",
+      "section*.42"
+    ],
+    "where:mesh": [
+      "9",
+      "18",
+      "section*.41"
+    ],
+    "where:numrec": [
+      "9",
+      "19",
+      "section*.43"
+    ],
+    "where:orientation": [
+      "5.4",
+      "14",
+      "section*.30"
+    ],
+    "where:pair": [
+      "5",
+      "11",
+      "section*.24"
+    ],
+    "where:plane": [
+      "5.1",
+      "11",
+      "section*.25"
+    ],
+    "where:profile": [
+      "5.3",
+      "13",
+      "section*.29"
+    ],
+    "where:rapid": [
+      "3",
+      "5",
+      "section*.12"
+    ],
+    "where:rec": [
+      "5.3",
+      "13",
+      "section*.28"
+    ],
+    "where:rect": [
+      "3",
+      "6",
+      "section*.15"
+    ],
+    "where:reflection": [
+      "2.2",
+      "5",
+      "section*.11"
+    ],
+    "where:resample": [
+      "4",
+      "9",
+      "section*.22"
+    ],
+    "where:slab": [
+      "9",
+      "19",
+      "section*.44"
+    ],
+    "where:space": [
+      "2",
+      "3",
+      "section*.4"
+    ],
+    "where:split": [
+      "7.1",
+      "16",
+      "section*.37"
+    ],
+    "where:step": [
+      "6",
+      "15",
+      "section*.35"
+    ],
+    "where:switch": [
+      "3.1",
+      "7",
+      "section*.17"
+    ],
+    "where:trace": [
+      "2",
+      "4",
+      "section*.7"
+    ],
+    "where:tri": [
+      "5.2",
+      "12",
+      "section*.26"
+    ],
+    "where:visible": [
+      "4",
+      "9",
+      "section*.21"
+    ],
+    "where:vortex": [
+      "3.2",
+      "8",
+      "section*.18"
+    ],
+    "where:weight": [
+      "3",
+      "6",
+      "section*.14"
+    ],
+    "where:wilson": [
+      "4.2",
+      "10",
+      "section*.23"
+    ],
+    "where:window": [
+      "2",
+      "4",
+      "section*.10"
+    ]
+  },
+  "pdf": "5446f78b70ce6173eb8c87c2c2e2c944c45ec0c20555cbdb2be3c64a4bfede44",
+  "review": {
+    "items": {
+      "70:A^{-1}": {
+        "reason": "This is the inverse of the bulk block listed in this row.",
+        "row": 15
+      },
+      "70:A_{XX}": {
+        "reason": "This is a diagonal site block of the bulk block listed in this row.",
+        "row": 15
+      },
+      "70:C_1": {
+        "reason": "This is one of the cosine operators listed in this row.",
+        "row": 55
+      },
+      "70:C_2": {
+        "reason": "This is one of the cosine operators listed in this row.",
+        "row": 55
+      },
+      "70:D^{-1}": {
+        "reason": "This is the inverse of a block listed in this row.",
+        "row": 60
+      },
+      "70:F^{-1}": {
+        "reason": "This is the inverse of a block listed in this row.",
+        "row": 60
+      },
+      "70:K_0": {
+        "reason": "This is the planar operator of this row at zero field.",
+        "row": 55
+      },
+      "70:K_\\theta^2": {
+        "reason": "This is the square of the planar operator listed in this row.",
+        "row": 55
+      },
+      "70:L_Q^{-1}": {
+        "reason": "This is the inverse of the reduced generator listed in this row.",
+        "row": 75
+      },
+      "70:P_0": {
+        "reason": "This is the negative spectral projection of this row at zero field.",
+        "row": 56
+      },
+      "70:P_1": {
+        "reason": "This is the first of the derivatives listed in this row.",
+        "row": 75
+      },
+      "70:P_2": {
+        "reason": "This is the second of the derivatives listed in this row.",
+        "row": 75
+      },
+      "70:U_j": {
+        "reason": "These are the two magnetic shifts listed in this row.",
+        "row": 54
+      },
+      "70:X_2": {
+        "reason": "This is the coordinate whose periodised form is listed in this row.",
+        "row": 73
+      },
+      "70:Z^s": {
+        "reason": "This is a fractional power of the random variable listed in this row.",
+        "row": 37
+      },
+      "70:\\alpha^2": {
+        "reason": "This is the square of the function listed in this row.",
+        "row": 68
+      },
+      "70:\\alpha_3": {
+        "reason": "This is one component of the coefficient listed in this row.",
+        "row": 68
+      },
+      "70:\\gamma_1": {
+        "reason": "This is the first of the Clifford generators listed in this row.",
+        "row": 51
+      },
+      "70:\\gamma_4": {
+        "reason": "This is the fourth of the Clifford generators listed in this row.",
+        "row": 51
+      },
+      "70:\\id_{(u,t]}": {
+        "reason": "This is the interval projection of this row for a half open interval.",
+        "row": 29
+      },
+      "70:\\psi_{n+1}": {
+        "reason": "This is the next entry of the sequence listed in this row.",
+        "row": 66
+      },
+      "70:\\sigma_1": {
+        "reason": "This is one of the Pauli matrices listed in this row.",
+        "row": 51
+      },
+      "70:\\sigma_2": {
+        "reason": "This is one of the Pauli matrices listed in this row.",
+        "row": 51
+      },
+      "70:\\sigma_3": {
+        "reason": "This is one of the Pauli matrices listed in this row.",
+        "row": 51
+      },
+      "70:\\widehatA": {
+        "reason": "A hat marks the half space compression of the bulk block of this row.",
+        "row": 15
+      },
+      "70:\\widehatB_1": {
+        "reason": "A hat marks the half space compression of a factor listed in this row.",
+        "row": 70
+      },
+      "70:\\widehatB_1^{-1}": {
+        "reason": "This is the inverse of the compressed factor listed in this row.",
+        "row": 70
+      },
+      "70:\\widehatB_2^{-1}": {
+        "reason": "This is the inverse of the compressed factor listed in this row.",
+        "row": 70
+      },
+      "70:\\widehatD": {
+        "reason": "A hat marks the half space compression of a block listed in this row.",
+        "row": 60
+      },
+      "70:\\widehatD_0": {
+        "reason": "A hat marks the half space compression of the channel listed in this row.",
+        "row": 77
+      },
+      "70:\\widehatF": {
+        "reason": "A hat marks the half space compression of a block listed in this row.",
+        "row": 60
+      },
+      "70:\\widehatS": {
+        "reason": "A hat marks the half space compression of the shift listed in this row.",
+        "row": 54
+      },
+      "70:\\widehatV": {
+        "reason": "A hat marks the half space compression of a block listed in this row.",
+        "row": 60
+      },
+      "70:d^2": {
+        "reason": "The area element of a planar integral, written in the usual way.",
+        "row": 0
+      },
+      "70:e^\\etat": {
+        "reason": "This is an exponential in the rate and time listed in this row.",
+        "row": 72
+      },
+      "70:e^{-\\etat}": {
+        "reason": "This is an exponential in the rate and time listed in this row.",
+        "row": 72
+      },
+      "70:e^{i\\theta}": {
+        "reason": "This is the phase of the flux angle listed in this row.",
+        "row": 53
+      },
+      "70:j": {
+        "reason": "A running summation or coordinate index, bound by the sum where it occurs.",
+        "row": 0
+      },
+      "70:k^2": {
+        "reason": "This is the square of the polynomial degree listed in this row.",
+        "row": 34
+      },
+      "70:k_1": {
+        "reason": "This is the first component of the momentum listed in this row.",
+        "row": 52
+      },
+      "70:k_2": {
+        "reason": "This is the second component of the momentum listed in this row.",
+        "row": 52
+      },
+      "70:k_j": {
+        "reason": "These are the components of the momentum listed in this row.",
+        "row": 52
+      },
+      "70:l_1": {
+        "reason": "This is one of the two link variables listed in this row.",
+        "row": 83
+      },
+      "70:l_2": {
+        "reason": "This is one of the two link variables listed in this row.",
+        "row": 83
+      },
+      "70:s'": {
+        "reason": "A smaller exponent used only inside one moment inequality.",
+        "row": 0
+      },
+      "70:t'": {
+        "reason": "A second value of the matrix entry, used only inside one comparison.",
+        "row": 0
+      },
+      "70:target-row-17@where:law": {
+        "reason": "The product law is set up at this anchor; its disorder coordinate is written in the later lemmas.",
+        "row": 17
+      },
+      "70:target-row-1@where:conj": {
+        "reason": "The symbols of this row are introduced in the statement or proof that begins at this anchor.",
+        "row": 1
+      },
+      "70:target-row-22@where:trace": {
+        "reason": "The symbols of this row are introduced in the statement or proof that begins at this anchor.",
+        "row": 22
+      },
+      "70:target-row-23@where:trace": {
+        "reason": "The symbols of this row are introduced in the statement or proof that begins at this anchor.",
+        "row": 23
+      },
+      "70:target-row-24@where:trace": {
+        "reason": "The symbols of this row are introduced in the statement or proof that begins at this anchor.",
+        "row": 24
+      },
+      "70:target-row-29@where:window": {
+        "reason": "The link opens the definition of the window projections, which are the written instances of the interval projection.",
+        "row": 29
+      },
+      "70:target-row-34@where:rapid": {
+        "reason": "The symbols of this row are introduced in the statement or proof that begins at this anchor.",
+        "row": 34
+      },
+      "70:target-row-38@where:hom": {
+        "reason": "The symbols of this row are introduced in the statement or proof that begins at this anchor.",
+        "row": 38
+      },
+      "70:target-row-3@where:conj": {
+        "reason": "The symbols of this row are introduced in the statement or proof that begins at this anchor.",
+        "row": 3
+      },
+      "70:target-row-41@where:vortex": {
+        "reason": "The symbols of this row are introduced in the statement or proof that begins at this anchor.",
+        "row": 41
+      },
+      "70:target-row-42@where:fred": {
+        "reason": "The operator and index are introduced at this anchor; range and trace have their usual meaning.",
+        "row": 42
+      },
+      "70:target-row-46@where:area": {
+        "reason": "The symbols of this row are introduced in the statement or proof that begins at this anchor.",
+        "row": 46
+      },
+      "70:target-row-48@where:visible": {
+        "reason": "The symbols of this row are introduced in the statement or proof that begins at this anchor.",
+        "row": 48
+      },
+      "70:target-row-4@where:space": {
+        "reason": "The symbols of this row are introduced in the statement or proof that begins at this anchor.",
+        "row": 4
+      },
+      "70:target-row-52@where:wilson": {
+        "reason": "The symbols of this row are introduced in the statement or proof that begins at this anchor.",
+        "row": 52
+      },
+      "70:target-row-53@where:pair": {
+        "reason": "The symbols of this row are introduced in the statement or proof that begins at this anchor.",
+        "row": 53
+      },
+      "70:target-row-56@where:plane": {
+        "reason": "The symbols of this row are introduced in the statement or proof that begins at this anchor.",
+        "row": 56
+      },
+      "70:target-row-58@where:plane": {
+        "reason": "The symbols of this row are introduced in the statement or proof that begins at this anchor.",
+        "row": 58
+      },
+      "70:target-row-59@where:plane": {
+        "reason": "The symbols of this row are introduced in the statement or proof that begins at this anchor.",
+        "row": 59
+      },
+      "70:target-row-5@where:space": {
+        "reason": "These are the usual number sets; the link opens the setting where the lattice and the fibres are first written.",
+        "row": 5
+      },
+      "70:target-row-62@where:actual": {
+        "reason": "The symbols of this row are introduced in the statement or proof that begins at this anchor.",
+        "row": 62
+      },
+      "70:target-row-63@where:actual": {
+        "reason": "The symbols of this row are introduced in the statement or proof that begins at this anchor.",
+        "row": 63
+      },
+      "70:target-row-65@where:rec": {
+        "reason": "The symbols of this row are introduced in the statement or proof that begins at this anchor.",
+        "row": 65
+      },
+      "70:target-row-6@where:space": {
+        "reason": "The link opens where a lattice site is defined; a second site is written the same way when first needed.",
+        "row": 6
+      },
+      "70:target-row-77@where:double": {
+        "reason": "The symbols of this row are introduced in the statement or proof that begins at this anchor.",
+        "row": 77
+      },
+      "70:target-row-79@where:dimer": {
+        "reason": "The symbols of this row are introduced in the statement or proof that begins at this anchor.",
+        "row": 79
+      },
+      "70:target-row-7@where:space": {
+        "reason": "The sum metric is named at this anchor and the distance to a set is the usual one.",
+        "row": 7
+      },
+      "70:target-row-8@where:space": {
+        "reason": "The symbols of this row are introduced in the statement or proof that begins at this anchor.",
+        "row": 8
+      }
+    },
+    "source": "37ccc97faff2adc452e39e1ce0b3f24b9d14fdc8a462d2ae34c3cb85468a6d72"
+  },
+  "source": "37ccc97faff2adc452e39e1ce0b3f24b9d14fdc8a462d2ae34c3cb85468a6d72",
+  "version": "1.0"
+}
