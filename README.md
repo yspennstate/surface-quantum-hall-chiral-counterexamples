@@ -9,3 +9,17 @@ Prodan and Schulz-Baldes made predictions for the disordered surface of a three-
 Paper: [surface-quantum-hall-chiral-counterexamples.pdf](surface-quantum-hall-chiral-counterexamples.pdf)
 
 DOI: [10.5281/zenodo.25651627](https://doi.org/10.5281/zenodo.25651627)
+
+## Files
+
+- `surface-quantum-hall-chiral-counterexamples.tex`, `surface-quantum-hall-chiral-counterexamples.pdf`: the paper
+- `figures.py`: computes the data and draws the data figures (Python 3, NumPy, Matplotlib)
+- `figures/`: the data files and figure files used by the paper
+- `surface-quantum-hall-chiral-counterexamples.notation.json`: the symbol map for the table of notation
+
+## Reproducing the figures
+
+    python figures.py
+    pdflatex surface-quantum-hall-chiral-counterexamples.tex
+    pdflatex surface-quantum-hall-chiral-counterexamples.tex
+    pdflatex surface-quantum-hall-chiral-counterexamples.tex
