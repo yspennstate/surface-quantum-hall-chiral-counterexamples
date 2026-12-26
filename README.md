@@ -1,0 +1,9 @@
+# Counterexamples to universal surface quantum Hall predictions for chiral insulators
+
+Yitzchak Shmalo
+
+## Abstract
+
+Prodan and Schulz-Baldes made predictions for the disordered surface of a three-dimensional chiral insulator: localization away from zero energy without a magnetic field, stable Hall states in every field, and a fixed size of the Hall step. They cannot hold for every gapped bulk and boundary, with localization tested by fractional moments of the resolvent. If planar reflection exchanges the two gradings in law, such a bound at one positive energy forces the two window Chern numbers to be -w/2 and w/2, where w is the bulk winding. So the bound fails when w is odd, and no window is stable when w is nonzero and even. At small perpendicular fields a triangular hopping pattern gives every pair of window Chern numbers with difference w, so the step magnitude can fail too. Generic disorder is left open.
+
+Paper: [surface-quantum-hall-chiral-counterexamples.pdf](surface-quantum-hall-chiral-counterexamples.pdf)
